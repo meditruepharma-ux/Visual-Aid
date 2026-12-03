@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Doctor Call Tracker | Meditrue Pharmaceuticals</title>
+<style>
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.45;padding:12px 14px 36px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:12px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
+.co{font-size:15px;font-weight:800;color:var(--pd);text-transform:uppercase;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{background:var(--pl);color:var(--p);border:1px solid #99f6e4;padding:3px 10px;border-radius:99px;font-size:12px}
+.navbtn{background:#0f172a;color:#fff;text-decoration:none;padding:8px 13px;border-radius:9px;font-size:13px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sbox{background:var(--c);padding:11px;border-radius:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.sbox strong{display:block;font-size:21px;color:var(--pd)}.sbox span{font-size:12px;color:var(--m);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:780px){.grid{grid-template-columns:44% 1fr}}
+.card{background:var(--c);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ct{font-size:17px;font-weight:800;color:var(--pd);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--m);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--b);border-radius:10px;font-size:15px;color:var(--t);background:#fff}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--p)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{border:1.5px solid var(--b);background:#f8fafc;color:var(--t);padding:6px 11px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--pd);color:#fff;border-color:var(--pd)}
+.prev{background:#fffbeb;border:1.5px solid #fde68a;border-left:5px solid #d97706;padding:11px 13px;border-radius:11px;margin-top:10px;font-size:13.5px;display:none}
+.prev strong{color:#92400e;display:block;margin-bottom:3px}
+.btn{width:100%;background:var(--pd);color:#fff;border:none;padding:13px;border-radius:11px;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+.sbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.sbar input{flex:1;min-width:160px}
+.sbar select{width:auto;min-width:130px}
+.log{border:1px solid #e2e8f0;border-left:5px solid var(--p);background:#f8fafc;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.ltop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dname{font-size:16px;font-weight:800;color:var(--t)}
+.meta{font-size:12.5px;color:var(--m);margin-top:2px}
+.btags{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.btag{background:var(--pl);color:var(--pd);border:1px solid #99f6e4;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px}
+.note{font-size:14.5px;color:#1e293b;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;margin-top:5px}
+.nxt{font-size:12px;font-weight:700;color:#b45309;margin-top:6px}
+.acts{display:flex;gap:6px}
+.abtn{border:none;background:#e2e8f0;color:#0f172a;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.abtn.del{background:#fee2e2;color:#b91c1c}
+.bk{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bk button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--b);background:#f1f5f9;font-size:13px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="co">Meditrue Pharmaceuticals <span class="badge">Doctor Call Log</span></div>
+    <a class="navbtn" href="./index.html">← Visual Aid</a>
+  </div>
+
+  <div class="stats">
+    <div class="sbox"><strong id="stToday">0</strong><span>Calls Today</span></div>
+    <div class="sbox"><strong id="stMonth">0</strong><span>This Month</span></div>
+    <div class="sbox"><strong id="stDue">0</strong><span>Due Follow-Ups</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ct"><span>Log Doctor Visit</span><span id="editTag" style="font-size:12px;color:#b45309"></span></div>
+      <label>Doctor Name *</label>
+      <input id="docName" list="docList" placeholder="e.g. Dr. Pratibha Chavan" oninput="checkPrev()">
+      <datalist id="docList"></datalist>
+
+      <div class="prev" id="prevBox"></div>
+
+      <div class="row2">
+        <div>
+          <label>Area / Hospital</label>
+          <input id="docArea" placeholder="e.g. Pimple Saudagar / Galaxy">
+        </div>
+        <div>
+          <label>Visit Date</label>
+          <input id="visitDate" type="date">
+        </div>
+      </div>
+
+      <label>Brands Detailed (Tap to select)</label>
+      <div class="chips" id="brandChips"></div>
+
+      <label>Short Discussion / Doctor Feedback *</label>
+      <textarea id="note" rows="3" placeholder="What was discussed, sample given, chemist availability, objection or Rx commitment..."></textarea>
+
+      <div class="row2">
+        <div>
+          <label>Next Follow-Up Date</label>
+          <input id="nextDate" type="date">
+        </div>
+        <div>
+          <label>Call Status</label>
+          <select id="status">
+            <option value="Detailed">Detailed</option>
+            <option value="Rx Promised">Rx Promised</option>
+            <option value="Prescribing">Prescribing</option>
+            <option value="Sample Given">Sample Given</option>
+            <option value="Doctor Busy">Doctor Busy / Short</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn" id="saveBtn" onclick="saveCall()">Save Visit Note</button>
+    </div>
+
+    <div class="card">
+      <div class="ct"><span>Visit History & Next Review</span><span id="totCount" style="font-size:12.5px;color:var(--m)"></span></div>
+      <div class="sbar">
+        <input id="q" placeholder="Search doctor, area, brand, or note..." oninput="render()">
+        <select id="fFilter" onchange="render()">
+          <option value="all">All Visits</option>
+          <option value="due">Due / Upcoming Follow-Ups</option>
+          <option value="rx">Prescribing / Rx Promised</option>
+        </select>
+      </div>
+      <div id="list"></div>
+      <div class="bk">
+        <button onclick="exportData()">⬇ Backup Calls (JSON)</button>
+        <button onclick="$('impFile').click()">⬆ Restore Backup</button>
+        <input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(event)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY='meditrue_doctor_calls_v1';
+const BRANDS=['Suprafol Plus','Novaseed-M','Gynaxis-24','Magnocalm','Optogenix','Argi 8','PCD'];
+let selBrands=new Set(),editId=null;
+const $=id=>document.getElementById(id);
+const todayStr=()=>new Date().toISOString().slice(0,10);
+
+function getLogs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function setLogs(arr){localStorage.setItem(KEY,JSON.stringify(arr))}
+
+function initChips(){
+  $('brandChips').innerHTML=BRANDS.map(b=>`<button type="button" class="chip" data-b="${b}" onclick="togB(this)">${b}</button>`).join('');
+}
+function togB(el){
+  const b=el.dataset.b;
+  if(selBrands.has(b)){selBrands.delete(b);el.classList.remove('on')}
+  else{selBrands.add(b);el.classList.add('on')}
+}
+function syncChips(){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',selBrands.has(c.dataset.b)));
+}
+
+function checkPrev(){
+  const name=$('docName').value.trim().toLowerCase();
+  const box=$('prevBox');
+  if(!name){box.style.display='none';return}
+  const logs=getLogs().filter(x=>x.doc.toLowerCase()===name && x.id!==editId).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!logs.length){box.style.display='none';return}
+  const last=logs[0];
+  if(!$('docArea').value && last.area) $('docArea').value=last.area;
+  box.style.display='block';
+  box.innerHTML=`<strong>Last Visit (${last.date} • ${last.status}) — ${logs.length} previous call${logs.length>1?'s':''}:</strong>
+    ${last.brands.length?`<div><em>Brands:</em> ${last.brands.join(', ')}</div>`:''}
+    <div>"${last.note}"</div>`;
+}
+
+function saveCall(){
+  const doc=$('docName').value.trim();
+  const note=$('note').value.trim();
+  if(!doc||!note){alert('Please enter Doctor Name and Short Discussion.');return}
+  const logs=getLogs();
+  const item={
+    id:editId||Date.now(),
+    doc,
+    area:$('docArea').value.trim(),
+    date:$('visitDate').value||todayStr(),
+    brands:[...selBrands],
+    note,
+    next:$('nextDate').value||'',
+    status:$('status').value
+  };
+  if(editId){
+    const idx=logs.findIndex(x=>x.id===editId);
+    if(idx>-1) logs[idx]=item;
+    editId=null;$('editTag').textContent='';$('saveBtn').textContent='Save Visit Note';
+  }else{
+    logs.unshift(item);
+  }
+  setLogs(logs);
+  $('docName').value='';$('docArea').value='';$('note').value='';$('nextDate').value='';
+  $('visitDate').value=todayStr();$('status').value='Detailed';$('prevBox').style.display='none';
+  selBrands.clear();syncChips();
+  render();
+}
+
+function editCall(id){
+  const x=getLogs().find(i=>i.id===id);if(!x)return;
+  editId=id;
+  $('docName').value=x.doc;$('docArea').value=x.area;$('visitDate').value=x.date;
+  $('note').value=x.note;$('nextDate').value=x.next;$('status').value=x.status;
+  selBrands=new Set(x.brands||[]);syncChips();
+  $('editTag').textContent='Editing entry';$('saveBtn').textContent='Update Visit Note';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function delCall(id){
+  if(!confirm('Delete this visit log?'))return;
+  setLogs(getLogs().filter(x=>x.id!==id));
+  render();
+}
+
+function prefillNext(doc,area){
+  $('docName').value=doc;$('docArea').value=area;$('visitDate').value=todayStr();
+  checkPrev();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function render(){
+  const logs=getLogs().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+  const t=todayStr(),ym=t.slice(0,7);
+  $('stToday').textContent=logs.filter(x=>x.date===t).length;
+  $('stMonth').textContent=logs.filter(x=>x.date.startsWith(ym)).length;
+  $('stDue').textContent=logs.filter(x=>x.next && x.next>=t).length;
+
+  const docs=[...new Set(logs.map(x=>x.doc))];
+  $('docList').innerHTML=docs.map(d=>`<option value="${d.replace(/"/g,'&quot;')}">`).join('');
+
+  const q=$('q').value.trim().toLowerCase();
+  const f=$('fFilter').value;
+  const fil=logs.filter(x=>{
+    if(f==='due' && !x.next) return false;
+    if(f==='rx' && x.status!=='Prescribing' && x.status!=='Rx Promised') return false;
+    if(!q) return true;
+    return [x.doc,x.area,x.note,x.status,...(x.brands||[])].join(' ').toLowerCase().includes(q);
+  });
+
+  $('totCount').textContent=`${fil.length} of ${logs.length} logs`;
+  $('list').innerHTML=fil.length?fil.map(x=>`
+    <div class="log">
+      <div class="ltop">
+        <div>
+          <div class="dname">${x.doc}</div>
+          <div class="meta">${x.date}${x.area?' • '+x.area:''} • <strong>${x.status}</strong></div>
+        </div>
+        <div class="acts">
+          <button class="abtn" onclick="prefillNext('${x.doc.replace(/'/g,"\\'")}','${(x.area||'').replace(/'/g,"\\'")}')">+ Follow-up</button>
+          <button class="abtn" onclick="editCall(${x.id})">Edit</button>
+          <button class="abtn del" onclick="delCall(${x.id})">✕</button>
+        </div>
+      </div>
+      ${x.brands&&x.brands.length?`<div class="btags">${x.brands.map(b=>`<span class="btag">${b}</span>`).join('')}</div>`:''}
+      <div class="note">${x.note}</div>
+      ${x.next?`<div class="nxt">Next Review: ${x.next}</div>`:''}
+    </div>`).join(''):'<div style="color:#64748b;font-size:14px;padding:12px 0">No visit logs yet. Log your first gynecologist call on the left.</div>';
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(getLogs(),null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`Meditrue-Doctor-Calls-${todayStr()}.json`;a.click();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const arr=JSON.parse(r.result);if(Array.isArray(arr)){setLogs(arr);render();alert('Backup restored!')}}catch(err){alert('Invalid backup file.')}};
+  r.readAsText(f);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  $('visitDate').value=todayStr();
+  initChips();render();
+});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js');
+</script>
+</body>
+  </html>
+  
