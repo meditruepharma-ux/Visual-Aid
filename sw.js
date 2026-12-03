@@ -1,7 +1,8 @@
-const CACHE = 'meditrue-aid-v9';
+const CACHE = 'meditrue-aid-v10';
 const FILES = [
   './',
   './index.html',
+  './calls.html',
   './manifest.json',
   './Suprafol plus.jpg',
   './r5p-coq10.png.png',
