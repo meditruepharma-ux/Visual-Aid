@@ -89,7 +89,7 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
     </div>
     <div class="bbar">
       <button class="bbtn on" id="br-sup" onclick="setB('sup')">Suprafol Plus</button>
-      <button class="bbtn" id="br-nov" onclick="setB('nov')">Novaseed M</button>
+      <button class="bbtn" id="br-nov" onclick="setB('nov')">Novaseed-M</button>
       <button class="bbtn" id="br-mag" onclick="setB('mag')">Magnocalm</button>
       <button class="bbtn" id="br-opt" onclick="setB('opt')">Optogenix</button>
     </div>
@@ -169,21 +169,21 @@ const DB={
     l2:["Synthetic Folic Acid: Needs multi-step MTHFR conversion","Pyridoxine HCl & Plain B2: Requires hepatic phosphorylation","Low / Absent Choline: Often under-dosed or omitted","Fragmented Formulas: Frequently miss iodine or glycine"]
   },
   nov:{
-    name:"Novaseed M",form:"ORAL FERTILITY & PCOS SUPPORT",sub:"Dual Insulin-Sensitizing & Ovarian Steroidogenic Support",
-    img:"",
-    trio:[["500 mg","Myo-Inositol"],["80 mg","Protodioscin"],["90-Day","Follicle Cycle"]],
-    eTitle:"Why Gynecologists Choose Novaseed M",
+    name:"Novaseed-M",form:"10x1x10 TABLETS • MULTI-PATHWAY SCIENCE",sub:"Advanced Male Reproductive Support • Powered by Kaneka Ubiquinol™",
+    img:"Novaseed-M.png",
+    trio:[["Kaneka Q10","Ubiquinol Acetate"],["16 Actives","Multi-Pathway"],["BD Dose","74-Day Cycle"]],
+    eTitle:"Multi-Pathway Male Reproductive Science",
     pts:[
-      ["1. Ovarian Insulin-Sensitizing Action","500 mg Myo-Inositol restores FSH-mediated intracellular signaling and improves oocyte maturation in PCOS and subfertile women."],
-      ["2. High-Potency Protodioscin (80 mg)","Delivers standardized 80 mg Protodioscin to support healthy DHEA conversion, follicular recruitment, and luteal steroidogenesis."],
-      ["3. Ideal 90-Day Folliculogenesis Partner","Complements diet and weight management across the 3-month oocyte maturation window."]
+      ["1. Sperm Mitochondrial Bioenergetics (Kaneka Ubiquinol™ + L-Carnitine + R5P)","Directly fuels mid-piece mitochondrial ATP synthesis and β-oxidation for progressive sperm motility and vitality."],
+      ["2. Dual-Layer DNA Fragmentation Defense","Combines NAC, Astaxanthin, Trans-Resveratrol, Alpha Lipoic Acid, Lycopene, and Selenium Methionine to neutralize seminal ROS and protect chromatin integrity."],
+      ["3. Endocrine & Spermatogenic Cofactor Axis","Pairs Myo-Inositol, D-Aspartic Acid, Protodioscin (80 mg), Zinc Bisglycinate, Vitamin D3, Vitamin B12, and Piperine for optimal bioavailability."]
     ],
-    dose:"Indications & Dosage: PCOS-related Anovulation, Subfertility & Poor Oocyte Quality — As directed by the Gynecologist.",
-    unit:"Active Core Formula",
-    comp:[["Myo-Inositol","500 mg"],["Protodioscin","80 mg"]],
-    mTitle:"Targeted Dual Mechanism vs. Plain Inositol",h2:"Routine Monotherapy",
-    l1:["Myo-Inositol 500 mg + Protodioscin 80 mg synergy","Addresses both insulin signaling & steroidogenic drive","Standardized 80 mg Protodioscin strength"],
-    l2:["Single-pathway action only","Under-dosed botanical extracts","No steroidogenic precursor support"]
+    dose:"Indications & Dosage: Oligoasthenoteratozoospermia (OAT), Elevated Sperm DNA Fragmentation & Male Subfertility — Optimized BD formulation.",
+    unit:"Carton Active Ingredients",
+    comp:[["Myo-Inositol","500 mg"],["Protodioscin","80 mg"],["Kaneka Ubiquinol™ (Ubiquinol Acetate)","Present"],["L-Carnitine","Present"],["N-Acetyl L-Cysteine (NAC)","Present"],["Trans-Resveratrol & Alpha Lipoic Acid","Present"],["D-Aspartic Acid","Present"],["Astaxanthin & Lycopene","Present"],["Zinc Bisglycinate & Selenium Methionine","Present"],["Riboflavin-5-Phosphate, Vitamin D3, Vitamin B12 & Piperine","Present"]],
+    mTitle:"Kaneka Ubiquinol™ Multi-Pathway vs. Plain Antioxidants",h2:"Routine Male Supplements",
+    l1:["Kaneka Ubiquinol™ + L-Carnitine + R5P mitochondrial drive","16-ingredient multi-pathway motility & DNA shield","Chelated Zinc Bisglycinate + Piperine absorption"],
+    l2:["Oxidized CoQ10 with poor absorption","Single-pathway antioxidant action only","Inorganic zinc salts with lower bioavailability"]
   },
   mag:{
     name:"Magnocalm",form:"MELATONIN-FREE CHELATED COMPLEX",sub:"High-Absorption Magnesium Bisglycinate + Active B-Cofactors",
@@ -294,7 +294,6 @@ function shareWA(){
 
 window.addEventListener("DOMContentLoaded",()=>setB("sup"));
 if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-</script>
+</scr </script>
 </body>
-  </html>
-  
+</html>
