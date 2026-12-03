@@ -2,90 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0.5,maximum-scale=8.0,user-scalable=yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=0.5,maximum-scale=8,user-scalable=yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <title>Meditrue Pharmaceuticals | e-Detailing Visual Aid</title>
 <style>
-:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#334155;--b:#cbd5e1;--sc:1}
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#334155;--sc:1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;touch-action:pan-x pan-y pinch-zoom;overflow-x:auto}
-.wrap{width:100%;max-width:100%;margin:0 auto;padding:12px 16px 24px}
-
+html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;touch-action:pan-x pan-y pinch-zoom}
+.wrap{width:100%;padding:12px 16px 24px}
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
-.co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.co span.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
-.ctrl-grp{display:inline-flex;align-items:center;gap:5px}
-.fs-btn,.z-btn{background:#0f172a;color:#fff;border:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.z-btn{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
-.fs-btn.active{background:#b91c1c}
+.co{font-size:15px;font-weight:800;text-transform:uppercase;color:var(--pd);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
+.ctrl{display:inline-flex;gap:5px}
+.fs,.zb{border:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.fs{background:#0f172a;color:#fff}.fs.on{background:#b91c1c}
+.zb{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .bbar{display:flex;flex-wrap:wrap;gap:6px;background:#f1f5f9;padding:5px;border-radius:11px}
-.bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s}
-.bbtn.on,.tbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(17,94,89,.28)}
-
-.grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media(min-width:720px){
-  .grid{grid-template-columns:38% 1fr}
-}
-
-.hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
-.pill{display:inline-block;font-size:calc(12px * var(--sc));font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
-.hero h1{font-size:calc(32px * var(--sc));font-weight:800;line-height:1.15}
-.hero p{font-size:calc(15.5px * var(--sc));opacity:.94;margin-top:5px}
-.pack-img{width:100%;max-height:310px;object-fit:contain;background:#fff;border-radius:14px;margin-top:14px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.22);cursor:zoom-in}
+.bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 16px;border-radius:9px;cursor:pointer}
+.bbtn.on,.tbtn.on{background:var(--pd);color:#fff}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:38% 1fr}}
+.hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:20px;border-radius:16px}
+.pill{display:inline-block;font-size:calc(12px*var(--sc));font-weight:700;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.hero h1{font-size:calc(32px*var(--sc));font-weight:800}.hero p{font-size:calc(15.5px*var(--sc));opacity:.94;margin-top:5px}
+.pack{width:100%;max-height:310px;object-fit:contain;background:#fff;border-radius:14px;margin-top:14px;padding:8px;cursor:zoom-in}
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .tbox{background:rgba(255,255,255,.14);padding:10px 6px;border-radius:10px;text-align:center}
-.tbox strong{display:block;font-size:calc(16.5px * var(--sc));color:#5eead4}.tbox span{font-size:calc(12px * var(--sc));opacity:.94}
-.btn-wa{width:100%;min-height:50px;background:var(--wa);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;box-shadow:0 3px 10px rgba(22,163,74,.3)}
-
-.right-col{display:flex;flex-direction:column;gap:12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--c);padding:6px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tbox strong{display:block;font-size:calc(16.5px*var(--sc));color:#5eead4}.tbox span{font-size:calc(12px*var(--sc))}
+.wa{width:100%;min-height:50px;background:var(--wa);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--c);padding:6px;border-radius:13px;margin-bottom:12px}
 .pnl{display:none}.pnl.on{display:block}
-.card{background:var(--c);border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-.ctitle{font-size:calc(19px * var(--sc));font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
-
-.pts-wrap{display:flex;flex-direction:column;gap:12px}
-.pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:calc(16px * var(--sc));line-height:1.45}
-.pt strong{display:block;color:var(--pd);font-size:calc(17px * var(--sc));margin-bottom:4px}
-.pt-split{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;margin-top:6px}
-@media(min-width:850px){
-  .pt-split{grid-template-columns:1fr 1.15fr}
-}
-.mech-img{width:100%;max-height:290px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;display:block;cursor:zoom-in}
-
-table{width:100%;border-collapse:collapse;font-size:calc(16.5px * var(--sc))}
-th{text-align:left;font-size:calc(13px * var(--sc));text-transform:uppercase;color:var(--m);padding:9px 8px;border-bottom:2px solid #e2e8f0}
-td{padding:11px 8px;border-bottom:1px dashed #e2e8f0;vertical-align:top}
-tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:right;white-space:nowrap}
-
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:calc(16px * var(--sc))}
+.card{background:var(--c);border-radius:16px;padding:20px}
+.ct{font-size:calc(19px*var(--sc));font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
+.pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:calc(16px*var(--sc));margin-bottom:12px}
+.pt strong{display:block;color:var(--pd);font-size:calc(17px*var(--sc));margin-bottom:4px}
+.split{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+@media(min-width:850px){.split{grid-template-columns:1fr 1.15fr}}
+.mimg{width:100%;max-height:290px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;cursor:zoom-in}
+table{width:100%;border-collapse:collapse;font-size:calc(16.5px*var(--sc))}
+th{text-align:left;font-size:calc(13px*var(--sc));color:var(--m);padding:8px;border-bottom:2px solid #e2e8f0}
+td{padding:10px 8px;border-bottom:1px dashed #e2e8f0}.qty{font-weight:800;color:var(--pd);text-align:right;white-space:nowrap}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:calc(16px*var(--sc))}
 .c1{background:#f0fdf4;border:1px solid #bbf7d0;padding:15px;border-radius:12px}
 .c2{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:12px;color:var(--m)}
-.c1 h4{color:#166534;margin-bottom:8px;font-size:calc(17px * var(--sc))}.c2 h4{color:#334155;margin-bottom:8px;font-size:calc(17px * var(--sc))}
-.c1 ul,.c2 ul{padding-left:18px}.c1 li,.c2 li{margin-bottom:7px}
-
-.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:calc(15.5px * var(--sc));margin-top:14px}
+.c1 h4{color:#166534;margin-bottom:8px}.c2 h4{color:#334155;margin-bottom:8px}
+.c1 ul,.c2 ul{padding-left:18px}.c1 li,.c2 li{margin-bottom:6px}
+.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:calc(15.5px*var(--sc))}
 .ftr{text-align:center;margin-top:14px;font-size:13px;color:var(--m)}
-
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:14px;touch-action:pinch-zoom pan-x pan-y;overflow:auto}
-.modal.on{display:flex}
-.modal img{max-width:96vw;max-height:86vh;background:#fff;border-radius:12px;padding:8px;touch-action:pinch-zoom pan-x pan-y}
-.modal-close{position:fixed;top:14px;right:16px;background:#ef4444;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;z-index:1000}
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:999;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}.modal img{max-width:96vw;max-height:86vh;background:#fff;border-radius:12px;padding:8px}
+.mcls{position:fixed;top:14px;right:16px;background:#ef4444;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="co">
-      Meditrue Pharmaceuticals
-      <span class="tag">e-Detailing</span>
-      <div class="ctrl-grp">
-        <button class="fs-btn" id="fsBtn" onclick="toggleFS()">⛶ Full Screen</button>
-        <button class="z-btn" onclick="adjFont(-0.1)" title="Smaller Text">A−</button>
-        <button class="z-btn" onclick="adjFont(0)" title="Reset Text">100%</button>
-        <button class="z-btn" onclick="adjFont(0.1)" title="Larger Text">A+</button>
-      </div>
+    <div class="co">Meditrue Pharmaceuticals <span class="tag">e-Detailing</span>
+      <span class="ctrl">
+        <button class="fs" id="fsBtn" onclick="tFS()">⛶ Full Screen</button>
+        <button class="zb" onclick="aF(-0.1)">A−</button>
+        <button class="zb" onclick="aF(0)">100%</button>
+        <button class="zb" onclick="aF(0.1)">A+</button>
+      </span>
     </div>
     <div class="bbar">
       <button class="bbtn on" id="br-sup" onclick="setB('sup')">Suprafol Plus</button>
@@ -94,206 +73,57 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
       <button class="bbtn" id="br-opt" onclick="setB('opt')">Optogenix</button>
     </div>
   </div>
-
   <div class="grid">
     <header class="hero">
-      <div class="pill" id="hForm"></div>
-      <h1 id="hName"></h1>
-      <p id="hSub"></p>
-      <img id="hImg" class="pack-img" src="" alt="Pack View" style="display:none;" onclick="openZoom(this.src)">
-      <div class="trio" id="hTrio"></div>
-      <button class="btn-wa" id="waBtn" onclick="shareWA()"></button>
+      <div class="pill" id="hF"></div><h1 id="hN"></h1><p id="hS"></p>
+      <img id="hI" class="pack" src="" alt="Pack" style="display:none" onclick="oZ(this.src)">
+      <div class="trio" id="hT"></div>
+      <button class="wa" id="waB" onclick="sWA()"></button>
     </header>
-
-    <div class="right-col">
+    <div>
       <nav class="tabs">
         <button class="tbtn on" id="b-edge" onclick="go('edge')">Clinical Edge</button>
         <button class="tbtn" id="b-comp" onclick="go('comp')">Composition</button>
         <button class="tbtn" id="b-cmp" onclick="go('cmp')">Active vs Routine</button>
       </nav>
-
-      <section id="p-edge" class="pnl on">
-        <div class="card">
-          <div class="ctitle" id="eTitle"></div>
-          <div class="pts-wrap" id="ePts"></div>
-          <div class="dose" id="eDose"></div>
-        </div>
-      </section>
-
-      <section id="p-comp" class="pnl">
-        <div class="card">
-          <div class="ctitle"><span>Composition</span><span id="cUnit" style="font-size:13px;color:var(--m)"></span></div>
-          <table><thead><tr><th>Active Ingredient</th><th style="text-align:right">Strength</th></tr></thead><tbody id="cBody"></tbody></table>
-        </div>
-      </section>
-
-      <section id="p-cmp" class="pnl">
-        <div class="card">
-          <div class="ctitle" id="mTitle"></div>
-          <div class="cmp">
-            <div class="c1"><h4 id="mH1"></h4><ul id="mL1"></ul></div>
-            <div class="c2"><h4 id="mH2"></h4><ul id="mL2"></ul></div>
-          </div>
-        </div>
-      </section>
+      <section id="p-edge" class="pnl on"><div class="card"><div class="ct" id="eT"></div><div id="eP"></div><div class="dose" id="eD"></div></div></section>
+      <section id="p-comp" class="pnl"><div class="card"><div class="ct"><span>Composition</span><span id="cU" style="font-size:13px;color:var(--m)"></span></div><table><thead><tr><th>Active Ingredient</th><th style="text-align:right">Strength</th></tr></thead><tbody id="cB"></tbody></table></div></section>
+      <section id="p-cmp" class="pnl"><div class="card"><div class="ct" id="mT"></div><div class="cmp"><div class="c1"><h4 id="mH1"></h4><ul id="mL1"></ul></div><div class="c2"><h4 id="mH2"></h4><ul id="mL2"></ul></div></div></div></section>
     </div>
   </div>
-
   <footer class="ftr">For Registered Medical Practitioners only • <strong>Meditrue Pharmaceuticals</strong></footer>
 </div>
-
-<div class="modal" id="zoomModal">
-  <button class="modal-close" onclick="closeZoom()">✕ Close</button>
-  <img id="zoomImg" src="" alt="Enlarged View">
-</div>
-
+<div class="modal" id="zM"><button class="mcls" onclick="$('zM').classList.remove('on')">✕ Close</button><img id="zI" src="" alt="Zoom"></div>
 <script>
-let cur="sup",scale=1;
-const $=id=>document.getElementById(id);
+let cur="sup",sc=1;const $=id=>document.getElementById(id);
 const DB={
-  sup:{
-    name:"Suprafol Plus",form:"FILM-COATED TABLETS",sub:"Bioactive Neuro-Developmental & One-Carbon Methylation Support",
-    img:"Suprafol plus.jpg",
-    trio:[["570 mcg","5-MTHF Glucosamine"],["450 mg","Choline Bitartrate"],["160 mg","DHA + Iodine"]],
-    eTitle:"Clinical Cascade & Active Riboflavin-5-Phosphate (2 mg)",
-    pts:[
-      ["1. Re-energizes the Methylation Chain (Folate/B12 Synchrony)","Riboflavin-5-Phosphate (Active B2) provides FAD/FMN to sustain MTHFR and reactivate oxidized Vitamin B12 via MTRR—ensuring 5-MTHF and Choline function continuously for neural tube closure."],
-      ["2. Direct Bioactive Neuro-Development & Thyroid Support","Delivers ready-to-use 570 mcg 5-MTHF, active P5P (B6), and Vitamin B12, bypassing MTHFR polymorphism—paired with 160 mg DHA and 150 mcg Iodine for fetal brain and thyroid maturation."],
-      ["3. Mitochondrial Electron Relay: How R5P Powers CoQ10 & ATP","R5P supplies FMN (Complex I) and FAD (Complex II) to capture electrons from NADH/FADH₂ and transfer them to CoQ10, which shuttles electrons to Complex III for ATP synthesis (while FAD also regenerates reduced Glutathione).","r5p-coq10.png.png"]
-    ],
-    dose:"Indications & Dosage: Preconception, Trimester 1–3 Neuro-Development & Lactation — 1 Film-Coated Tablet daily.",
-    unit:"Per Film-Coated Tablet",
-    comp:[["DHA","160 mg"],["Choline Bitartrate","450 mg"],["Folate (as (6S)-5-Methyltetrahydrofolic acid glucosamine salt)","570 mcg"],["Pyridoxal-5-Phosphate (Active B6)","2.3 mg"],["Vitamin B12","2.45 mcg"],["Vitamin D3","600 I.U."],["Glycine","10 mg"],["Riboflavin-5-Phosphate (Active B2)","2 mg"],["Potassium Iodide","150 mcg"],["Excipients","q.s."]],
-    mTitle:"Bioactive Coenzymes vs. Conventional Salts",h2:"Routine Prenatals",
-    l1:["(6S)-5-MTHF Glucosamine Salt (570 mcg): Ready-to-use active folate","P5P (2.3 mg) & R5P (2 mg): Active coenzyme B6 & B2","Choline Bitartrate (450 mg): Full neuro-developmental support","DHA (160 mg) + Iodine (150 mcg): Complete brain & thyroid axis"],
-    l2:["Synthetic Folic Acid: Needs multi-step MTHFR conversion","Pyridoxine HCl & Plain B2: Requires hepatic phosphorylation","Low / Absent Choline: Often under-dosed or omitted","Fragmented Formulas: Frequently miss iodine or glycine"]
-  },
-  nov:{
-    name:"Novaseed-M",form:"10x1x10 TABLETS • MULTI-PATHWAY SCIENCE",sub:"Advanced Male Reproductive Support • Powered by Kaneka Ubiquinol™",
-    img:"Novaseed-M.png",
-    trio:[["Kaneka Q10","Ubiquinol Acetate"],["16 Actives","Multi-Pathway"],["BD Dose","74-Day Cycle"]],
-    eTitle:"Multi-Pathway Male Reproductive Science",
-    pts:[
-      ["1. Sperm Mitochondrial Bioenergetics (Kaneka Ubiquinol™ + L-Carnitine + R5P)","Directly fuels mid-piece mitochondrial ATP synthesis and β-oxidation for progressive sperm motility and vitality."],
-      ["2. Dual-Layer DNA Fragmentation Defense","Combines NAC, Astaxanthin, Trans-Resveratrol, Alpha Lipoic Acid, Lycopene, and Selenium Methionine to neutralize seminal ROS and protect chromatin integrity."],
-      ["3. Endocrine & Spermatogenic Cofactor Axis","Pairs Myo-Inositol, D-Aspartic Acid, Protodioscin (80 mg), Zinc Bisglycinate, Vitamin D3, Vitamin B12, and Piperine for optimal bioavailability."]
-    ],
-    dose:"Indications & Dosage: Oligoasthenoteratozoospermia (OAT), Elevated Sperm DNA Fragmentation & Male Subfertility — Optimized BD formulation.",
-    unit:"Carton Active Ingredients",
-    comp:[["Myo-Inositol","500 mg"],["Protodioscin","80 mg"],["Kaneka Ubiquinol™ (Ubiquinol Acetate)","Present"],["L-Carnitine","Present"],["N-Acetyl L-Cysteine (NAC)","Present"],["Trans-Resveratrol & Alpha Lipoic Acid","Present"],["D-Aspartic Acid","Present"],["Astaxanthin & Lycopene","Present"],["Zinc Bisglycinate & Selenium Methionine","Present"],["Riboflavin-5-Phosphate, Vitamin D3, Vitamin B12 & Piperine","Present"]],
-    mTitle:"Kaneka Ubiquinol™ Multi-Pathway vs. Plain Antioxidants",h2:"Routine Male Supplements",
-    l1:["Kaneka Ubiquinol™ + L-Carnitine + R5P mitochondrial drive","16-ingredient multi-pathway motility & DNA shield","Chelated Zinc Bisglycinate + Piperine absorption"],
-    l2:["Oxidized CoQ10 with poor absorption","Single-pathway antioxidant action only","Inorganic zinc salts with lower bioavailability"]
-  },
-  mag:{
-    name:"Magnocalm",form:"MELATONIN-FREE CHELATED COMPLEX",sub:"High-Absorption Magnesium Bisglycinate + Active B-Cofactors",
-    img:"",
-    trio:[["150 mg","Elemental Mg"],["~920 mg","Glycine"],["0 mg","Melatonin-Free"]],
-    eTitle:"Why Gynecologists Choose Magnocalm",
-    pts:[
-      ["1. Buffered Chelated Magnesium Bisglycinate (1,073 mg)","Delivers 150 mg gentle elemental magnesium bound to ~920 mg calming glycine—relieving nocturnal calf cramps and neuromuscular tension without loose stools."],
-      ["2. Melatonin-Free Sleep & Calm Support","100% melatonin-free formulation safe for pregnancy-related insomnia, restless legs, and stress without morning grogginess."],
-      ["3. Active P5P, R5P, Vitamin B1 & Vitamin D3","Pairs active Pyridoxal-5-Phosphate and Riboflavin-5-Phosphate with Thiamine and Vitamin D3 for cellular neuromuscular relaxation."]
-    ],
-    dose:"Indications & Dosage: Pregnancy Leg Cramps, Sleep Disturbance & Neuromuscular Fatigue — 1 Tablet at bedtime or as directed.",
-    unit:"Per Serving",
-    comp:[["Buffered Magnesium Bisglycinate (Eq. to 150 mg Elemental Mg + ~920 mg Glycine)","1,073 mg"],["Pyridoxal-5-Phosphate (Active B6)","Present"],["Riboflavin-5-Phosphate (Active B2)","Present"],["Vitamin B1 (Thiamine)","Present"],["Vitamin D3","Present"]],
-    mTitle:"Chelated Bisglycinate vs. Inorganic Salts",h2:"Routine Mg Oxide / Citrate",
-    l1:["1,073 mg Buffered Bisglycinate = 150 mg gentle elemental Mg","~920 mg Glycine + P5P + R5P + B1 + D3 synergy","Melatonin-free & non-laxative GI tolerance"],
-    l2:["Poor absorption & osmotic diarrhea (Oxide/Sulfate)","Contains melatonin (avoided in routine pregnancy)","Lacks active coenzyme B-vitamins"]
-  },
-  opt:{
-    name:"Optogenix",form:"SUGAR-FREE MATERNAL PROTEIN AID (200 g)",sub:"Low-Bulk Soy Protein + Choline, EPA/DHA & Spirulina",
-    img:"",
-    trio:[["45 g","Protein / 200 g"],["Sugar-Free","GDM-Safe"],["Choline+DHA","Neuro Support"]],
-    eTitle:"Why Gynecologists Choose Optogenix",
-    pts:[
-      ["1. Designed as a Practical Aid Alongside Prenatal Tablets","Pregnant patients already take multiple iron, calcium, and folate tablets. Optogenix provides 45 g soy protein per 200 g pack in a light, low-bulk serving that avoids early satiety."],
-      ["2. Sugar-Free & GDM-Friendly Formulation","Zero added sugar makes it safe for routine antenatal nutrition as well as Gestational Diabetes (GDM) and PCOS patients."],
-      ["3. Fortified with Essential Amino Acids, Choline, EPA/DHA & Spirulina","Bridges vegetarian protein and micronutrient gaps without duplicating heavy tablet loads."]
-    ],
-    dose:"Indications & Dosage: Antenatal Protein Gap, Vegetarian Pregnancies, GDM & Lactation — Mix in milk or water daily as directed.",
-    unit:"Per 200 g Pack",
-    comp:[["Soy Protein (Providing 45 g Protein per 200 g)","Base"],["Essential Amino Acids","Fortified"],["Choline","Fortified"],["EPA / DHA","Fortified"],["Spirulina","Fortified"],["Added Sugar","Zero (Sugar-Free)"]],
-    mTitle:"Low-Bulk Maternal Aid vs. Heavy Malt Powders",h2:"High-Sugar Malt Powders",
-    l1:["Sugar-free soy protein isolate (45 g protein / 200 g)","Light, low-bulk serving compatible with daily tablets","Enriched with Choline, EPA/DHA & Spirulina"],
-    l2:["High sucrose/maltodextrin spikes blood glucose","Heavy scoops cause bloating & poor compliance","Redundant synthetic salts cause nausea"]
-  }
+  sup:{n:"Suprafol Plus",f:"FILM-COATED TABLETS",s:"Bioactive Neuro-Developmental & One-Carbon Methylation Support",i:"Suprafol plus.jpg",t:[["570 mcg","5-MTHF Glucosamine"],["450 mg","Choline Bitartrate"],["160 mg","DHA + Iodine"]],eT:"Clinical Cascade & Active Riboflavin-5-Phosphate (2 mg)",p:[["1. Re-energizes Methylation (Folate/B12 Synchrony)","Riboflavin-5-Phosphate (Active B2) supplies FAD/FMN to sustain MTHFR and reactivate Vitamin B12 via MTRR—keeping 5-MTHF and Choline active for neural tube closure."],["2. Direct Bioactive Neuro-Development & Thyroid Support","Delivers ready-to-use 570 mcg 5-MTHF, active P5P (B6), and Vitamin B12 bypassing MTHFR polymorphism—paired with 160 mg DHA and 150 mcg Iodine."],["3. Mitochondrial Electron Relay: R5P Powers CoQ10 & ATP","R5P supplies FMN (Complex I) and FAD (Complex II) to pass electrons from NADH/FADH₂ to CoQ10 and Complex III for ATP energy and Glutathione regeneration.","r5p-coq10.png.png"]],d:"Indications & Dosage: Preconception, Trimester 1–3 & Lactation — 1 Tablet daily.",u:"Per Film-Coated Tablet",c:[["DHA","160 mg"],["Choline Bitartrate","450 mg"],["Folate ((6S)-5-MTHF Glucosamine Salt)","570 mcg"],["Pyridoxal-5-Phosphate (Active B6)","2.3 mg"],["Vitamin B12","2.45 mcg"],["Vitamin D3","600 I.U."],["Glycine","10 mg"],["Riboflavin-5-Phosphate (Active B2)","2 mg"],["Potassium Iodide","150 mcg"],["Excipients","q.s."]],mT:"Bioactive Coenzymes vs. Conventional Salts",h2:"Routine Prenatals",l1:["(6S)-5-MTHF Glucosamine (570 mcg): Active folate","P5P (2.3 mg) & R5P (2 mg): Active B6 & B2 coenzymes","Choline Bitartrate (450 mg): Neuro-developmental dose","DHA (160 mg) + Iodine (150 mcg): Brain & thyroid axis"],l2:["Synthetic Folic Acid: Needs MTHFR conversion","Pyridoxine & Plain B2: Needs liver activation","Low/Absent Choline: Often omitted","Fragmented Formulas: Miss iodine or glycine"]},
+  nov:{n:"Novaseed-M",f:"10x1x10 TABLETS • MULTI-PATHWAY SCIENCE",s:"Advanced Male Reproductive Support • Powered by Kaneka Ubiquinol™",i:"Novaseed-M.png",t:[["Kaneka Q10","Ubiquinol Acetate"],["16 Actives","Multi-Pathway"],["BD Dose","74-Day Cycle"]],eT:"Multi-Pathway Male Reproductive Science",p:[["1. Sperm Mitochondrial Bioenergetics (Kaneka Ubiquinol™ + L-Carnitine + R5P)","Directly fuels mid-piece mitochondrial ATP synthesis and β-oxidation for progressive sperm motility and vitality."],["2. Dual-Layer DNA Fragmentation Defense","Combines NAC, Astaxanthin, Trans-Resveratrol, Alpha Lipoic Acid, Lycopene, and Selenium Methionine to neutralize seminal ROS."],["3. Endocrine & Spermatogenic Cofactor Axis","Pairs Myo-Inositol, D-Aspartic Acid, Protodioscin (80 mg), Zinc Bisglycinate, Vitamin D3, Vitamin B12, and Piperine."]],d:"Indications & Dosage: OAT Syndrome, Sperm DNA Fragmentation & Male Subfertility — Optimized BD formulation.",u:"Carton Active Ingredients",c:[["Myo-Inositol","500 mg"],["Protodioscin","80 mg"],["Kaneka Ubiquinol™ (Ubiquinol Acetate)","Present"],["L-Carnitine","Present"],["N-Acetyl L-Cysteine (NAC)","Present"],["Trans-Resveratrol & Alpha Lipoic Acid","Present"],["D-Aspartic Acid","Present"],["Astaxanthin & Lycopene","Present"],["Zinc Bisglycinate & Selenium Methionine","Present"],["R5P, Vitamin D3, Vitamin B12 & Piperine","Present"]],mT:"Kaneka Ubiquinol™ vs. Plain Antioxidants",h2:"Routine Supplements",l1:["Kaneka Ubiquinol™ + L-Carnitine + R5P ATP drive","16-active multi-pathway motility & DNA shield","Chelated Zinc Bisglycinate + Piperine absorption"],l2:["Oxidized CoQ10 with poor absorption","Single-pathway antioxidant action only","Inorganic zinc salts"]},
+  mag:{n:"Magnocalm",f:"MELATONIN-FREE CHELATED COMPLEX",s:"High-Absorption Magnesium Bisglycinate + Active B-Cofactors",i:"",t:[["150 mg","Elemental Mg"],["~920 mg","Glycine"],["0 mg","Melatonin-Free"]],eT:"Why Gynecologists Choose Magnocalm",p:[["1. Buffered Chelated Magnesium Bisglycinate (1,073 mg)","Delivers 150 mg gentle elemental magnesium bound to ~920 mg glycine—relieving nocturnal calf cramps without loose stools."],["2. Melatonin-Free Sleep & Calm Support","100% melatonin-free formulation safe for pregnancy insomnia and restless legs without morning grogginess."],["3. Active P5P, R5P, Vitamin B1 & Vitamin D3","Pairs active B6 and B2 coenzymes with Thiamine and Vitamin D3 for neuromuscular relaxation."]],d:"Indications & Dosage: Pregnancy Leg Cramps & Sleep Disturbance — 1 Tablet at bedtime.",u:"Per Serving",c:[["Buffered Magnesium Bisglycinate (Eq. to 150 mg Elemental Mg)","1,073 mg"],["Pyridoxal-5-Phosphate (Active B6)","Present"],["Riboflavin-5-Phosphate (Active B2)","Present"],["Vitamin B1 & Vitamin D3","Present"]],mT:"Chelated Bisglycinate vs. Inorganic Salts",h2:"Routine Mg Oxide",l1:["1,073 mg Buffered Bisglycinate = 150 mg elemental Mg","~920 mg Glycine + P5P + R5P + B1 + D3","Melatonin-free & gentle on GI tract"],l2:["Poor absorption & loose stools (Oxide)","Contains melatonin","Lacks active coenzyme B-vitamins"]},
+  opt:{n:"Optogenix",f:"SUGAR-FREE MATERNAL PROTEIN AID (200 g)",s:"Low-Bulk Soy Protein + Choline, EPA/DHA & Spirulina",i:"",t:[["45 g","Protein / 200 g"],["Sugar-Free","GDM-Safe"],["Choline+DHA","Neuro Support"]],eT:"Why Gynecologists Choose Optogenix",p:[["1. Practical Aid Alongside Daily Prenatal Tablets","Provides 45 g soy protein per 200 g pack in a light, low-bulk serving that avoids early satiety alongside prenatal tablets."],["2. Sugar-Free & GDM-Friendly Formulation","Zero added sugar makes it safe for routine pregnancy, Gestational Diabetes (GDM), and PCOS patients."],["3. Fortified with Essential Amino Acids, Choline, EPA/DHA & Spirulina","Bridges vegetarian protein and micronutrient gaps without heavy tablet duplication."]],d:"Indications & Dosage: Antenatal Protein Gap, GDM & Lactation — Mix in milk or water daily.",u:"Per 200 g Pack",c:[["Soy Protein (45 g Protein per 200 g)","Base"],["Essential Amino Acids, Choline, EPA/DHA & Spirulina","Fortified"],["Added Sugar","Zero (Sugar-Free)"]],mT:"Low-Bulk Maternal Aid vs. Malt Powders",h2:"High-Sugar Malt Powders",l1:["Sugar-free soy protein (45 g / 200 g)","Light, low-bulk serving compatible with tablets","Choline, EPA/DHA & Spirulina fortified"],l2:["High sugar spikes blood glucose","Heavy scoops cause bloating","Redundant synthetic salts"]}
 };
-
-function adjFont(delta){
-  scale=delta===0?1:Math.min(1.6,Math.max(0.8,+(scale+delta).toFixed(2)));
-  document.documentElement.style.setProperty("--sc",scale);
-}
-
-function toggleFS(){
-  const doc=document.documentElement;
-  if(!document.fullscreenElement && !document.webkitFullscreenElement){
-    if(doc.requestFullscreen) doc.requestFullscreen();
-    else if(doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
-  }else{
-    if(document.exitFullscreen) document.exitFullscreen();
-    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-  }
-}
-
-function updateFSBtn(){
-  const btn=$("fsBtn");
-  const isFS=Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-  btn.textContent=isFS?"✕ Exit Full Screen":"⛶ Full Screen";
-  btn.classList.toggle("active",isFS);
-}
-document.addEventListener("fullscreenchange",updateFSBtn);
-document.addEventListener("webkitfullscreenchange",updateFSBtn);
-
-function openZoom(src){
-  $("zoomImg").src=src;
-  $("zoomModal").classList.add("on");
-}
-function closeZoom(){
-  $("zoomModal").classList.remove("on");
-}
-
+function aF(d){sc=d===0?1:Math.min(1.6,Math.max(0.8,+(sc+d).toFixed(2)));document.documentElement.style.setProperty("--sc",sc)}
+function tFS(){const e=document.documentElement;if(!document.fullscreenElement&&!document.webkitFullscreenElement){(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}
+document.addEventListener("fullscreenchange",()=>{const f=!!document.fullscreenElement;$("fsBtn").textContent=f?"✕ Exit Full Screen":"⛶ Full Screen";$("fsBtn").classList.toggle("on",f)});
+function oZ(s){$("zI").src=s;$("zM").classList.add("on")}
 function setB(k){
   cur=k;const d=DB[k];
-  document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));
-  $("br-"+k).classList.add("on");
-  $("hForm").textContent=d.form;$("hName").textContent=d.name;$("hSub").textContent=d.sub;
-  if(d.img){$("hImg").src=encodeURI(d.img);$("hImg").style.display="block";}
-  else{$("hImg").style.display="none";}
-  $("hTrio").innerHTML=d.trio.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
-  $("eTitle").textContent=d.eTitle;
-  $("ePts").innerHTML=d.pts.map(p=>{
-    if(p[2]){
-      const s=encodeURI(p[2]);
-      return `<div class="pt"><strong>${p[0]}</strong><div class="pt-split"><div>${p[1]}</div><img class="mech-img" src="${s}" alt="Mechanism Diagram" onclick="openZoom('${s}')"></div></div>`;
-    }
-    return `<div class="pt"><strong>${p[0]}</strong>${p[1]}</div>`;
-  }).join("");
-  $("eDose").innerHTML=`<strong>${d.dose.split(" — ")[0]}</strong> — ${d.dose.split(" — ")[1]||""}`;
-  $("cUnit").textContent=d.unit;
-  $("cBody").innerHTML=d.comp.map(r=>`<tr><td>${r[0]}</td><td class="qty">${r[1]}</td></tr>`).join("");
-  $("mTitle").textContent=d.mTitle;$("mH1").textContent=d.name;$("mH2").textContent=d.h2;
-  $("mL1").innerHTML=d.l1.map(x=>`<li>${x}</li>`).join("");
-  $("mL2").innerHTML=d.l2.map(x=>`<li>${x}</li>`).join("");
-  $("waBtn").textContent=`Share ${d.name} Card on WhatsApp`;
+  document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));$("br-"+k).classList.add("on");
+  $("hF").textContent=d.f;$("hN").textContent=d.n;$("hS").textContent=d.s;
+  if(d.i){$("hI").src=encodeURI(d.i);$("hI").style.display="block"}else{$("hI").style.display="none"}
+  $("hT").innerHTML=d.t.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
+  $("eT").textContent=d.eT;
+  $("eP").innerHTML=d.p.map(p=>p[2]?`<div class="pt"><strong>${p[0]}</strong><div class="split"><div>${p[1]}</div><img class="mimg" src="${encodeURI(p[2])}" onclick="oZ('${encodeURI(p[2])}')"></div></div>`:`<div class="pt"><strong>${p[0]}</strong>${p[1]}</div>`).join("");
+  $("eD").innerHTML=`<strong>${d.d.split(" — ")[0]}</strong> — ${d.d.split(" — ")[1]||""}`;
+  $("cU").textContent=d.u;$("cB").innerHTML=d.c.map(r=>`<tr><td>${r[0]}</td><td class="qty">${r[1]}</td></tr>`).join("");
+  $("mT").textContent=d.mT;$("mH1").textContent=d.n;$("mH2").textContent=d.h2;
+  $("mL1").innerHTML=d.l1.map(x=>`<li>${x}</li>`).join("");$("mL2").innerHTML=d.l2.map(x=>`<li>${x}</li>`).join("");
+  $("waB").textContent=`Share ${d.n} Card on WhatsApp`;
 }
-
-function go(k){
-  document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));
-  document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));
-  $("b-"+k).classList.add("on");$("p-"+k).classList.add("on");
-}
-
-function shareWA(){
-  const d=DB[cur];
-  const rows=d.comp.map(r=>`• ${r[0]}: ${r[1]}`).join("\n");
-  const msg=`*${d.name}* (${d.form})\n_Meditrue Pharmaceuticals_\n\n*Key Highlights (${d.unit}):*\n${rows}\n\n*Clinical Edge:* ${d.pts[0][1]}\n*${d.dose}*`;
-  window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
-}
-
+function go(k){document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));$("b-"+k).classList.add("on");$("p-"+k).classList.add("on")}
+function sWA(){const d=DB[cur];window.open("https://wa.me/?text="+encodeURIComponent(`*${d.n}* (${d.f})\n_Meditrue Pharmaceuticals_\n\n*Highlights (${d.u}):*\n${d.c.map(r=>`• ${r[0]}: ${r[1]}`).join("\n")}\n\n*Clinical Edge:* ${d.p[0][1]}\n*${d.d}*`),"_blank")}
 window.addEventListener("DOMContentLoaded",()=>setB("sup"));
-if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
-</scr </script>
+if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
+</script>
 </body>
 </html>
