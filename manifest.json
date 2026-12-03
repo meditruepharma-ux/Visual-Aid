@@ -1,1 +1,9 @@
-
+{
+  "name": "Meditrue Visual Aid",
+  "short_name": "Meditrue Aid",
+  "start_url": "/Visual-Aid/",
+  "scope": "/Visual-Aid/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#115e59"
+}
