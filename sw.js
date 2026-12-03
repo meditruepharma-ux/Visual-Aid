@@ -1,11 +1,11 @@
-const CACHE = 'meditrue-aid-v4';
+const CACHE = 'meditrue-aid-v5';
 const FILES = [
   './',
   './index.html',
   './manifest.json',
   './Suprafol plus.jpg',
   './r5p-coq10.png.png',
-  './Novaseed-M.png'
+  './Novaseed M.png'
 ];
 
 self.addEventListener('install', e => {
