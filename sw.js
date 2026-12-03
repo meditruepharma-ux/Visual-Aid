@@ -1,4 +1,4 @@
-const CACHE = 'meditrue-aid-v8';
+const CACHE = 'meditrue-aid-v9';
 const FILES = [
   './',
   './index.html',
