@@ -1,4 +1,4 @@
-const CACHE = 'meditrue-aid-v7';
+const CACHE = 'meditrue-aid-v8';
 const FILES = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const FILES = [
   './r5p-coq10.png.png',
   './Novaseed M.png',
   './novaseed-cascade.png',
-  './Gynaxis-24.jpg'
+  './Gynaxis-24.jpg',
+  './Magnocalm.png'
 ];
 
 self.addEventListener('install', e => {
