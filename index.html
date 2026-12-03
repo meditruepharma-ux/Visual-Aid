@@ -15,8 +15,10 @@ html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh}
 
 /* Top Brand Navigation Bar */
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
-.co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;align-items:center;gap:8px}
+.co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .co span.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
+.fs-btn{background:#0f172a;color:#fff;border:none;padding:7px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.fs-btn.active{background:#b91c1c}
 .bbar{display:flex;flex-wrap:wrap;gap:6px;background:#f1f5f9;padding:5px;border-radius:11px}
 .bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s}
 .bbtn.on,.tbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(17,94,89,.28)}
@@ -78,7 +80,11 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
 <body>
 <div class="wrap">
   <div class="topbar">
-    <div class="co">Meditrue Pharmaceuticals <span class="tag">e-Detailing Visual Aid</span></div>
+    <div class="co">
+      Meditrue Pharmaceuticals
+      <span class="tag">e-Detailing Visual Aid</span>
+      <button class="fs-btn" id="fsBtn" onclick="toggleFS()">⛶ Full Screen</button>
+    </div>
     <div class="bbar">
       <button class="bbtn on" id="br-sup" onclick="setB('sup')">Suprafol Plus</button>
       <button class="bbtn" id="br-nov" onclick="setB('nov')">Novaseed M</button>
@@ -211,6 +217,26 @@ const DB={
     l2:["High sucrose/maltodextrin spikes blood glucose","Heavy scoops cause bloating & poor compliance","Redundant synthetic salts cause nausea"]
   }
 };
+
+function toggleFS(){
+  const doc=document.documentElement;
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    if(doc.requestFullscreen) doc.requestFullscreen();
+    else if(doc.webkitRequestFullscreen) doc.webkitRequestFullscreen();
+  }else{
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+}
+
+function updateFSBtn(){
+  const btn=$("fsBtn");
+  const isFS=Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  btn.textContent=isFS?"✕ Exit Full Screen":"⛶ Full Screen";
+  btn.classList.toggle("active",isFS);
+}
+document.addEventListener("fullscreenchange",updateFSBtn);
+document.addEventListener("webkitfullscreenchange",updateFSBtn);
 
 function openZoom(src){
   $("zoomImg").src=src;
