@@ -7,70 +7,71 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Meditrue Pharmaceuticals | e-Detailing Visual Aid</title>
 <style>
-:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#334155;--b:#cbd5e1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh}
-.wrap{width:100%;max-width:1400px;margin:0 auto;padding:12px 16px 24px}
+.wrap{width:100%;max-width:100%;margin:0 auto;padding:12px 16px 24px}
 
-/* Top Header Bar */
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 14px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
-.co{font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--pd);display:flex;align-items:center;gap:8px}
-.co span.tag{background:var(--pl);color:var(--p);padding:3px 9px;border-radius:99px;font-size:11px;border:1px solid #99f6e4}
+/* Top Brand Navigation Bar */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
+.co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;align-items:center;gap:8px}
+.co span.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
 .bbar{display:flex;flex-wrap:wrap;gap:6px;background:#f1f5f9;padding:5px;border-radius:11px}
-.bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:13.5px;font-weight:700;padding:9px 15px;border-radius:9px;cursor:pointer;transition:.15s}
-.bbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(17,94,89,.28)}
-.tbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s}
+.bbtn.on,.tbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(17,94,89,.28)}
 
-/* Tablet 2-Column Presentation Grid */
+/* Full-Screen 2-Column Tablet Grid */
 .grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
-@media(min-width:768px){
-  .grid{grid-template-columns:360px 1fr}
-}
-@media(min-width:1024px){
-  .grid{grid-template-columns:410px 1fr}
+@media(min-width:720px){
+  .grid{grid-template-columns:38% 1fr}
 }
 
-/* Left Brand Showcase Panel */
-.hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:18px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
-.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;margin-bottom:7px}
-.hero h1{font-size:26px;font-weight:800;line-height:1.15}
-.hero p{font-size:13.5px;opacity:.92;margin-top:4px}
-.pack-img{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:12px;margin-top:12px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px}
-.tbox{background:rgba(255,255,255,.13);padding:9px 6px;border-radius:10px;text-align:center}
-.tbox strong{display:block;font-size:14.5px;color:#5eead4}.tbox span{font-size:11px;opacity:.92}
-.btn-wa{width:100%;min-height:46px;background:var(--wa);color:#fff;border:none;border-radius:11px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:12px;box-shadow:0 3px 10px rgba(22,163,74,.3)}
+/* Left Brand Showcase Card */
+.hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.hero h1{font-size:32px;font-weight:800;line-height:1.15}
+.hero p{font-size:15.5px;opacity:.94;margin-top:5px}
+.pack-img{width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:14px;margin-top:14px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.tbox{background:rgba(255,255,255,.14);padding:10px 6px;border-radius:10px;text-align:center}
+.tbox strong{display:block;font-size:16.5px;color:#5eead4}.tbox span{font-size:12px;opacity:.94}
+.btn-wa{width:100%;min-height:50px;background:var(--wa);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;box-shadow:0 3px 10px rgba(22,163,74,.3)}
 
-/* Right Scientific Detailing Panel */
+/* Right Scientific Detailing Card */
 .right-col{display:flex;flex-direction:column;gap:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--c);padding:6px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .pnl{display:none}.pnl.on{display:block}
-.card{background:var(--c);border-radius:16px;padding:18px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-.ctitle{font-size:16px;font-weight:800;color:var(--pd);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
+.card{background:var(--c);border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.ctitle{font-size:19px;font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
 
-/* Clinical Points + Side-by-Side Mechanism Layout on Wide Tablet */
-.pts-wrap{display:flex;flex-direction:column;gap:10px}
-.pt{padding:11px 13px;border-radius:11px;background:var(--pl);border-left:4px solid var(--p);font-size:14px}
-.pt strong{display:block;color:var(--pd);font-size:14.5px;margin-bottom:3px}
-.pt-split{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;margin-top:4px}
-@media(min-width:900px){
-  .pt-split{grid-template-columns:1.1fr 1fr}
+/* Large Readable Clinical Points */
+.pts-wrap{display:flex;flex-direction:column;gap:12px}
+.pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:16px;line-height:1.45}
+.pt strong{display:block;color:var(--pd);font-size:17px;margin-bottom:4px}
+.pt-split{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;margin-top:6px}
+@media(min-width:850px){
+  .pt-split{grid-template-columns:1fr 1.15fr}
 }
-.mech-img{width:100%;max-height:240px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;display:block}
+.mech-img{width:100%;max-height:290px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;display:block;cursor:zoom-in}
 
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-th{text-align:left;font-size:12px;text-transform:uppercase;color:var(--m);padding:8px 6px;border-bottom:2px solid #e2e8f0}
-td{padding:9px 6px;border-bottom:1px dashed #e2e8f0;vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+th{text-align:left;font-size:13px;text-transform:uppercase;color:var(--m);padding:9px 8px;border-bottom:2px solid #e2e8f0}
+td{padding:11px 8px;border-bottom:1px dashed #e2e8f0;vertical-align:top}
 tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:right;white-space:nowrap}
 
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
-.c1{background:#f0fdf4;border:1px solid #bbf7d0;padding:13px;border-radius:12px}
-.c2{background:#f8fafc;border:1px solid #e2e8f0;padding:13px;border-radius:12px;color:var(--m)}
-.c1 h4{color:#166534;margin-bottom:7px;font-size:14.5px}.c2 h4{color:#334155;margin-bottom:7px;font-size:14.5px}
-.c1 ul,.c2 ul{padding-left:16px}.c1 li,.c2 li{margin-bottom:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:16px}
+.c1{background:#f0fdf4;border:1px solid #bbf7d0;padding:15px;border-radius:12px}
+.c2{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:12px;color:var(--m)}
+.c1 h4{color:#166534;margin-bottom:8px;font-size:17px}.c2 h4{color:#334155;margin-bottom:8px;font-size:17px}
+.c1 ul,.c2 ul{padding-left:18px}.c1 li,.c2 li{margin-bottom:7px}
 
-.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:11px 13px;border-radius:11px;font-size:13.5px;margin-top:12px}
-.ftr{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}
+.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:15.5px;margin-top:14px}
+.ftr{text-align:center;margin-top:14px;font-size:13px;color:var(--m)}
+
+/* Full-Screen Tap-to-Zoom Overlay for Mechanism Diagram */
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.92);z-index:999;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal img{max-width:96vw;max-height:92vh;background:#fff;border-radius:12px;padding:8px}
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
 
       <section id="p-comp" class="pnl">
         <div class="card">
-          <div class="ctitle"><span>Composition</span><span id="cUnit" style="font-size:12px;color:var(--m)"></span></div>
+          <div class="ctitle"><span>Composition</span><span id="cUnit" style="font-size:13px;color:var(--m)"></span></div>
           <table><thead><tr><th>Active Ingredient</th><th style="text-align:right">Strength</th></tr></thead><tbody id="cBody"></tbody></table>
         </div>
       </section>
@@ -130,6 +131,10 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
   </div>
 
   <footer class="ftr">For Registered Medical Practitioners only • <strong>Meditrue Pharmaceuticals</strong></footer>
+</div>
+
+<div class="modal" id="zoomModal" onclick="this.classList.remove('on')">
+  <img id="zoomImg" src="" alt="Enlarged Diagram">
 </div>
 
 <script>
@@ -206,6 +211,11 @@ const DB={
   }
 };
 
+function openZoom(src){
+  $("zoomImg").src=src;
+  $("zoomModal").classList.add("on");
+}
+
 function setB(k){
   cur=k;const d=DB[k];
   document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));
@@ -217,7 +227,8 @@ function setB(k){
   $("eTitle").textContent=d.eTitle;
   $("ePts").innerHTML=d.pts.map(p=>{
     if(p[2]){
-      return `<div class="pt"><strong>${p[0]}</strong><div class="pt-split"><div>${p[1]}</div><img class="mech-img" src="${encodeURI(p[2])}" alt="Mechanism Diagram"></div></div>`;
+      const s=encodeURI(p[2]);
+      return `<div class="pt"><strong>${p[0]}</strong><div class="pt-split"><div>${p[1]}</div><img class="mech-img" src="${s}" alt="Mechanism Diagram" onclick="openZoom('${s}')"></div></div>`;
     }
     return `<div class="pt"><strong>${p[0]}</strong>${p[1]}</div>`;
   }).join("");
