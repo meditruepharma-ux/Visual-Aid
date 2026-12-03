@@ -120,10 +120,26 @@ function setB(k){
   $("cU").textContent=d.u;$("cB").innerHTML=d.c.map(r=>`<tr><td>${r[0]}</td><td class="qty">${r[1]}</td></tr>`).join("");
   $("mT").textContent=d.mT;$("mH1").textContent=d.n;$("mH2").textContent=d.h2;
   $("mL1").innerHTML=d.l1.map(x=>`<li>${x}</li>`).join("");$("mL2").innerHTML=d.l2.map(x=>`<li>${x}</li>`).join("");
-  $("waB").textContent=`Share ${d.n} Card on WhatsApp`;
+  $("waB").textContent=`Share ${d.n} Image + Card on WhatsApp`;
 }
 function go(k){document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));$("b-"+k).classList.add("on");$("p-"+k).classList.add("on")}
-function sWA(){const d=DB[cur];window.open("https://wa.me/?text="+encodeURIComponent(`*${d.n}* (${d.f})\n_Meditrue Pharmaceuticals_\n\n*Highlights (${d.u}):*\n${d.c.map(r=>`• ${r[0]}: ${r[1]}`).join("\n")}\n\n*Clinical Edge:* ${d.p[0][1]}\n*${d.d}*`),"_blank")}
+async function sWA(){
+  const d=DB[cur];
+  const txt=`*${d.n}* (${d.f})\n_Meditrue Pharmaceuticals_\n\n*Composition (${d.u}):*\n${d.c.map(r=>`• ${r[0]}: ${r[1]}`).join("\n")}\n\n*Clinical Edge:* ${d.p[0][1]}\n*${d.d}*`;
+  if(d.i&&navigator.share){
+    try{
+      const r=await fetch(encodeURI(d.i));
+      const b=await r.blob();
+      const ext=(d.i.split('.').pop()||'png').toLowerCase();
+      const file=new File([b],`${d.n.replace(/\s+/g,'-')}.${ext==='jpg'?'jpeg':ext}`,{type:b.type||`image/${ext==='jpg'?'jpeg':ext}`});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:d.n,text:txt});
+        return;
+      }
+    }catch(e){if(e.name==="AbortError")return;}
+  }
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+}
 window.addEventListener("DOMContentLoaded",()=>setB("sup"));
 if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js");
 </script>
