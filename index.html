@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0.5,maximum-scale=8.0,user-scalable=yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <title>Meditrue Pharmaceuticals | e-Detailing Visual Aid</title>
 <style>
-:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#334155;--b:#cbd5e1}
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#334155;--b:#cbd5e1;--sc:1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh}
+html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;touch-action:pan-x pan-y pinch-zoom;overflow-x:auto}
 .wrap{width:100%;max-width:100%;margin:0 auto;padding:12px 16px 24px}
 
-/* Top Brand Navigation Bar */
+/* Top Brand & Zoom Bar */
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
 .co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .co span.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
-.fs-btn{background:#0f172a;color:#fff;border:none;padding:7px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ctrl-grp{display:inline-flex;align-items:center;gap:5px}
+.fs-btn,.z-btn{background:#0f172a;color:#fff;border:none;padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.z-btn{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
 .fs-btn.active{background:#b91c1c}
 .bbar{display:flex;flex-wrap:wrap;gap:6px;background:#f1f5f9;padding:5px;border-radius:11px}
 .bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s}
@@ -31,13 +33,13 @@ html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh}
 
 /* Left Brand Showcase Card */
 .hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
-.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
-.hero h1{font-size:32px;font-weight:800;line-height:1.15}
-.hero p{font-size:15.5px;opacity:.94;margin-top:5px}
-.pack-img{width:100%;max-height:300px;object-fit:contain;background:#fff;border-radius:14px;margin-top:14px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.pill{display:inline-block;font-size:calc(12px * var(--sc));font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
+.hero h1{font-size:calc(32px * var(--sc));font-weight:800;line-height:1.15}
+.hero p{font-size:calc(15.5px * var(--sc));opacity:.94;margin-top:5px}
+.pack-img{width:100%;max-height:310px;object-fit:contain;background:#fff;border-radius:14px;margin-top:14px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,.22);cursor:zoom-in}
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .tbox{background:rgba(255,255,255,.14);padding:10px 6px;border-radius:10px;text-align:center}
-.tbox strong{display:block;font-size:16.5px;color:#5eead4}.tbox span{font-size:12px;opacity:.94}
+.tbox strong{display:block;font-size:calc(16.5px * var(--sc));color:#5eead4}.tbox span{font-size:calc(12px * var(--sc));opacity:.94}
 .btn-wa{width:100%;min-height:50px;background:var(--wa);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;box-shadow:0 3px 10px rgba(22,163,74,.3)}
 
 /* Right Scientific Detailing Card */
@@ -45,36 +47,37 @@ html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--c);padding:6px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .pnl{display:none}.pnl.on{display:block}
 .card{background:var(--c);border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-.ctitle{font-size:19px;font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
+.ctitle{font-size:calc(19px * var(--sc));font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
 
-/* Large Readable Clinical Points */
+/* Scalable Clinical Points */
 .pts-wrap{display:flex;flex-direction:column;gap:12px}
-.pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:16px;line-height:1.45}
-.pt strong{display:block;color:var(--pd);font-size:17px;margin-bottom:4px}
+.pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:calc(16px * var(--sc));line-height:1.45}
+.pt strong{display:block;color:var(--pd);font-size:calc(17px * var(--sc));margin-bottom:4px}
 .pt-split{display:grid;grid-template-columns:1fr;gap:14px;align-items:center;margin-top:6px}
 @media(min-width:850px){
   .pt-split{grid-template-columns:1fr 1.15fr}
 }
 .mech-img{width:100%;max-height:290px;object-fit:contain;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;display:block;cursor:zoom-in}
 
-table{width:100%;border-collapse:collapse;font-size:16.5px}
-th{text-align:left;font-size:13px;text-transform:uppercase;color:var(--m);padding:9px 8px;border-bottom:2px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:calc(16.5px * var(--sc))}
+th{text-align:left;font-size:calc(13px * var(--sc));text-transform:uppercase;color:var(--m);padding:9px 8px;border-bottom:2px solid #e2e8f0}
 td{padding:11px 8px;border-bottom:1px dashed #e2e8f0;vertical-align:top}
 tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:right;white-space:nowrap}
 
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:16px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:calc(16px * var(--sc))}
 .c1{background:#f0fdf4;border:1px solid #bbf7d0;padding:15px;border-radius:12px}
 .c2{background:#f8fafc;border:1px solid #e2e8f0;padding:15px;border-radius:12px;color:var(--m)}
-.c1 h4{color:#166534;margin-bottom:8px;font-size:17px}.c2 h4{color:#334155;margin-bottom:8px;font-size:17px}
+.c1 h4{color:#166534;margin-bottom:8px;font-size:calc(17px * var(--sc))}.c2 h4{color:#334155;margin-bottom:8px;font-size:calc(17px * var(--sc))}
 .c1 ul,.c2 ul{padding-left:18px}.c1 li,.c2 li{margin-bottom:7px}
 
-.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:15.5px;margin-top:14px}
+.dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:calc(15.5px * var(--sc));margin-top:14px}
 .ftr{text-align:center;margin-top:14px;font-size:13px;color:var(--m)}
 
-/* Full-Screen Tap-to-Zoom Overlay for Mechanism Diagram */
-.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.92);z-index:999;align-items:center;justify-content:center;padding:16px}
+/* Full-Screen Pinch-Zoomable Image Viewer */
+.modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:14px;touch-action:pinch-zoom pan-x pan-y;overflow:auto}
 .modal.on{display:flex}
-.modal img{max-width:96vw;max-height:92vh;background:#fff;border-radius:12px;padding:8px}
+.modal img{max-width:96vw;max-height:86vh;background:#fff;border-radius:12px;padding:8px;touch-action:pinch-zoom pan-x pan-y}
+.modal-close{position:fixed;top:14px;right:16px;background:#ef4444;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;z-index:1000}
 </style>
 </head>
 <body>
@@ -82,8 +85,13 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
   <div class="topbar">
     <div class="co">
       Meditrue Pharmaceuticals
-      <span class="tag">e-Detailing Visual Aid</span>
-      <button class="fs-btn" id="fsBtn" onclick="toggleFS()">⛶ Full Screen</button>
+      <span class="tag">e-Detailing</span>
+      <div class="ctrl-grp">
+        <button class="fs-btn" id="fsBtn" onclick="toggleFS()">⛶ Full Screen</button>
+        <button class="z-btn" onclick="adjFont(-0.1)" title="Smaller Text">A−</button>
+        <button class="z-btn" onclick="adjFont(0)" title="Reset Text">100%</button>
+        <button class="z-btn" onclick="adjFont(0.1)" title="Larger Text">A+</button>
+      </div>
     </div>
     <div class="bbar">
       <button class="bbtn on" id="br-sup" onclick="setB('sup')">Suprafol Plus</button>
@@ -98,7 +106,7 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
       <div class="pill" id="hForm"></div>
       <h1 id="hName"></h1>
       <p id="hSub"></p>
-      <img id="hImg" class="pack-img" src="" alt="Pack View" style="display:none;">
+      <img id="hImg" class="pack-img" src="" alt="Pack View" style="display:none;" onclick="openZoom(this.src)">
       <div class="trio" id="hTrio"></div>
       <button class="btn-wa" id="waBtn" onclick="shareWA()"></button>
     </header>
@@ -140,12 +148,13 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
   <footer class="ftr">For Registered Medical Practitioners only • <strong>Meditrue Pharmaceuticals</strong></footer>
 </div>
 
-<div class="modal" id="zoomModal" onclick="this.classList.remove('on')">
-  <img id="zoomImg" src="" alt="Enlarged Diagram">
+<div class="modal" id="zoomModal">
+  <button class="modal-close" onclick="closeZoom()">✕ Close</button>
+  <img id="zoomImg" src="" alt="Enlarged View">
 </div>
 
 <script>
-let cur="sup";
+let cur="sup",scale=1;
 const $=id=>document.getElementById(id);
 const DB={
   sup:{
@@ -218,6 +227,11 @@ const DB={
   }
 };
 
+function adjFont(delta){
+  scale=delta===0?1:Math.min(1.6,Math.max(0.8,+(scale+delta).toFixed(2)));
+  document.documentElement.style.setProperty("--sc",scale);
+}
+
 function toggleFS(){
   const doc=document.documentElement;
   if(!document.fullscreenElement && !document.webkitFullscreenElement){
@@ -241,6 +255,9 @@ document.addEventListener("webkitfullscreenchange",updateFSBtn);
 function openZoom(src){
   $("zoomImg").src=src;
   $("zoomModal").classList.add("on");
+}
+function closeZoom(){
+  $("zoomModal").classList.remove("on");
 }
 
 function setB(k){
