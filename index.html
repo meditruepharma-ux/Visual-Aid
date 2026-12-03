@@ -13,7 +13,6 @@
 html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;touch-action:pan-x pan-y pinch-zoom;overflow-x:auto}
 .wrap{width:100%;max-width:100%;margin:0 auto;padding:12px 16px 24px}
 
-/* Top Brand & Zoom Bar */
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--c);padding:10px 16px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
 .co{font-size:15px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--pd);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .co span.tag{background:var(--pl);color:var(--p);padding:4px 10px;border-radius:99px;font-size:12px;border:1px solid #99f6e4}
@@ -25,13 +24,11 @@ html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;
 .bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:15.5px;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.15s}
 .bbtn.on,.tbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 6px rgba(17,94,89,.28)}
 
-/* Full-Screen 2-Column Tablet Grid */
 .grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
 @media(min-width:720px){
   .grid{grid-template-columns:38% 1fr}
 }
 
-/* Left Brand Showcase Card */
 .hero{background:linear-gradient(145deg,#0f172a,var(--pd));color:#fff;padding:20px;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.15)}
 .pill{display:inline-block;font-size:calc(12px * var(--sc));font-weight:700;letter-spacing:.4px;background:rgba(255,255,255,.16);padding:4px 12px;border-radius:99px;margin-bottom:8px}
 .hero h1{font-size:calc(32px * var(--sc));font-weight:800;line-height:1.15}
@@ -42,14 +39,12 @@ html,body{background:var(--bg);color:var(--t);line-height:1.45;min-height:100vh;
 .tbox strong{display:block;font-size:calc(16.5px * var(--sc));color:#5eead4}.tbox span{font-size:calc(12px * var(--sc));opacity:.94}
 .btn-wa{width:100%;min-height:50px;background:var(--wa);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;box-shadow:0 3px 10px rgba(22,163,74,.3)}
 
-/* Right Scientific Detailing Card */
 .right-col{display:flex;flex-direction:column;gap:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--c);padding:6px;border-radius:13px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .pnl{display:none}.pnl.on{display:block}
 .card{background:var(--c);border-radius:16px;padding:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)}
 .ctitle{font-size:calc(19px * var(--sc));font-weight:800;color:var(--pd);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
 
-/* Scalable Clinical Points */
 .pts-wrap{display:flex;flex-direction:column;gap:12px}
 .pt{padding:13px 15px;border-radius:12px;background:var(--pl);border-left:5px solid var(--p);font-size:calc(16px * var(--sc));line-height:1.45}
 .pt strong{display:block;color:var(--pd);font-size:calc(17px * var(--sc));margin-bottom:4px}
@@ -73,7 +68,6 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
 .dose{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:13px 15px;border-radius:12px;font-size:calc(15.5px * var(--sc));margin-top:14px}
 .ftr{text-align:center;margin-top:14px;font-size:13px;color:var(--m)}
 
-/* Full-Screen Pinch-Zoomable Image Viewer */
 .modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.95);z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:14px;touch-action:pinch-zoom pan-x pan-y;overflow:auto}
 .modal.on{display:flex}
 .modal img{max-width:96vw;max-height:86vh;background:#fff;border-radius:12px;padding:8px;touch-action:pinch-zoom pan-x pan-y}
@@ -299,6 +293,8 @@ function shareWA(){
 }
 
 window.addEventListener("DOMContentLoaded",()=>setB("sup"));
+if("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js");
 </script>
 </body>
-</html>
+  </html>
+  
