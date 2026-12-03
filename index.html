@@ -14,9 +14,10 @@ body{background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:30px}
 .bbtn,.tbtn{border:none;background:transparent;color:var(--m);font-size:12.5px;font-weight:700;padding:9px 5px;border-radius:9px;cursor:pointer}
 .bbtn.on{background:var(--pd);color:#fff;box-shadow:0 2px 5px rgba(0,0,0,.12)}
 .tbtn.on{background:var(--c);color:var(--pd);box-shadow:0 2px 5px rgba(0,0,0,.08)}
-.hero{background:linear-gradient(135deg,#0f172a,var(--pd));color:#fff;padding:15px;border-radius:14px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#0f172a,var(--pd));color:#fff;padding:15px;border-radius:14px;margin-bottom:10px;position:relative;overflow:hidden}
 .pill{display:inline-block;font-size:10px;font-weight:700;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:99px;margin-bottom:5px}
 .hero h1{font-size:22px;font-weight:800}.hero p{font-size:12.5px;opacity:.92;margin-top:2px}
+.pack-img{width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:12px;margin-top:10px;padding:5px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
 .tbox{background:rgba(255,255,255,.12);padding:7px 5px;border-radius:9px;text-align:center}
 .tbox strong{display:block;font-size:13px;color:#5eead4}.tbox span{font-size:10px;opacity:.9}
@@ -54,6 +55,7 @@ tr:last-child td{border:none}.qty{font-weight:800;color:var(--pd);text-align:rig
     <div class="pill" id="hForm"></div>
     <h1 id="hName"></h1>
     <p id="hSub"></p>
+    <img id="hImg" class="pack-img" src="" alt="Pack View" style="display:none;">
     <div class="trio" id="hTrio"></div>
   </header>
 
@@ -98,22 +100,24 @@ const $=id=>document.getElementById(id);
 const DB={
   sup:{
     name:"Suprafol Plus",form:"FILM-COATED TABLETS",sub:"Bioactive Neuro-Developmental & One-Carbon Methylation Support",
+    img:"Suprafol plus.jpg",
     trio:[["570 mcg","5-MTHF Glucosamine"],["450 mg","Choline Bitartrate"],["160 mg","DHA + Iodine"]],
-    eTitle:"Why Gynecologists Choose Suprafol Plus",
+    eTitle:"Clinical Cascade & Active Riboflavin-5-Phosphate (2 mg)",
     pts:[
-      ["1. Direct Bioactive Coenzymes (Zero Conversion Bottleneck)","Delivers Folate as (6S)-5-Methyltetrahydrofolic acid glucosamine salt (570 mcg), Pyridoxal-5-Phosphate (2.3 mg), and Riboflavin-5-Phosphate (2 mg)—bypassing MTHFR polymorphism and slow liver activation."],
-      ["2. Synergistic Fetal Brain & Neural Axis","Pairs 450 mg Choline Bitartrate with 160 mg DHA and 150 mcg Potassium Iodide to support neural tube closure, early synaptogenesis, and maternal-fetal thyroid function."],
-      ["3. Complete Methylation & Maternal Cofactors","Fortified with Vitamin B12 (2.45 mcg), Glycine (10 mg), and Vitamin D3 (600 I.U.) in one daily film-coated tablet."]
+      ["1. Re-energizes the Methylation Chain (Folate/B12 Synchrony)","Riboflavin-5-Phosphate (Active B2) provides FAD/FMN to sustain MTHFR and reactivate oxidized Vitamin B12 via MTRR—ensuring 5-MTHF and Choline function continuously to support neural tube closure."],
+      ["2. Direct Bioactive Neuro-Development & Thyroid Support","Contains ready-to-use 570 mcg 5-MTHF, active P5P (B6), and Vitamin B12, completely bypassing MTHFR polymorphism. Accompanied by 160 mg DHA and 150 mcg Iodine for fetal thyroid and brain maturation."],
+      ["3. Mitochondrial CoQ10 Activation & Antioxidant Protection","R5P supplies electron carriers directly to mitochondrial Complex I & II to unlock ATP generation through Coenzyme Q10. Simultaneously activates glutathione reductase, regenerating the mother's master cellular antioxidant."]
     ],
     dose:"Indications & Dosage: Preconception, Trimester 1–3 Neuro-Development & Lactation — 1 Film-Coated Tablet daily.",
     unit:"Per Film-Coated Tablet",
-    comp:[["DHA","160 mg"],["Choline Bitartrate","450 mg"],["Folate as (6S)-5-Methyltetrahydrofolic acid glucosamine salt","570 mcg"],["Pyridoxal-5-Phosphate (Active B6)","2.3 mg"],["Vitamin B12","2.45 mcg"],["Vitamin D3","600 I.U."],["Glycine","10 mg"],["Riboflavin-5-Phosphate (Active B2)","2 mg"],["Potassium Iodide","150 mcg"],["Excipients","q.s."]],
+    comp:[["DHA","160 mg"],["Choline Bitartrate","450 mg"],["Folate (as (6S)-5-Methyltetrahydrofolic acid glucosamine salt)","570 mcg"],["Pyridoxal-5-Phosphate (Active B6)","2.3 mg"],["Vitamin B12","2.45 mcg"],["Vitamin D3","600 I.U."],["Glycine","10 mg"],["Riboflavin-5-Phosphate (Active B2)","2 mg"],["Potassium Iodide","150 mcg"],["Excipients","q.s."]],
     mTitle:"Bioactive Coenzymes vs. Conventional Salts",h2:"Routine Prenatals",
     l1:["(6S)-5-MTHF Glucosamine Salt (570 mcg): Ready-to-use active folate","P5P (2.3 mg) & R5P (2 mg): Active coenzyme B6 & B2","Choline Bitartrate (450 mg): Full neuro-developmental support","DHA (160 mg) + Iodine (150 mcg): Complete brain & thyroid axis"],
     l2:["Synthetic Folic Acid: Needs multi-step MTHFR conversion","Pyridoxine HCl & Plain B2: Requires hepatic phosphorylation","Low / Absent Choline: Often under-dosed or omitted","Fragmented Formulas: Frequently miss iodine or glycine"]
   },
   nov:{
     name:"Novaseed M",form:"ORAL FERTILITY & PCOS SUPPORT",sub:"Dual Insulin-Sensitizing & Ovarian Steroidogenic Support",
+    img:"",
     trio:[["500 mg","Myo-Inositol"],["80 mg","Protodioscin"],["90-Day","Follicle Cycle"]],
     eTitle:"Why Gynecologists Choose Novaseed M",
     pts:[
@@ -130,6 +134,7 @@ const DB={
   },
   mag:{
     name:"Magnocalm",form:"MELATONIN-FREE CHELATED COMPLEX",sub:"High-Absorption Magnesium Bisglycinate + Active B-Cofactors",
+    img:"",
     trio:[["150 mg","Elemental Mg"],["~920 mg","Glycine"],["0 mg","Melatonin-Free"]],
     eTitle:"Why Gynecologists Choose Magnocalm",
     pts:[
@@ -146,6 +151,7 @@ const DB={
   },
   opt:{
     name:"Optogenix",form:"SUGAR-FREE MATERNAL PROTEIN AID (200 g)",sub:"Low-Bulk Soy Protein + Choline, EPA/DHA & Spirulina",
+    img:"",
     trio:[["45 g","Protein / 200 g"],["Sugar-Free","GDM-Safe"],["Choline+DHA","Neuro Support"]],
     eTitle:"Why Gynecologists Choose Optogenix",
     pts:[
@@ -167,6 +173,8 @@ function setB(k){
   document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));
   $("br-"+k).classList.add("on");
   $("hForm").textContent=d.form;$("hName").textContent=d.name;$("hSub").textContent=d.sub;
+  if(d.img){$("hImg").src=encodeURI(d.img);$("hImg").style.display="block";}
+  else{$("hImg").style.display="none";}
   $("hTrio").innerHTML=d.trio.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
   $("eTitle").textContent=d.eTitle;
   $("ePts").innerHTML=d.pts.map(p=>`<div class="pt"><strong>${p[0]}</strong>${p[1]}</div>`).join("");
@@ -195,5 +203,4 @@ function shareWA(){
 window.addEventListener("DOMContentLoaded",()=>setB("sup"));
 </script>
 </body>
-        </html>
-        
+</html>
