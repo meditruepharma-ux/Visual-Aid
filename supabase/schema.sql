@@ -137,7 +137,8 @@ using (
 );
 
 grant usage on schema public to authenticated;
-grant select on public.profiles to authenticated;\ngrant update (full_name, role, territory, active) on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
+grant update (full_name, role, territory, active) on public.profiles to authenticated;
 grant select, insert, update, delete on public.doctor_visits to authenticated;
 
 -- FIRST ADMIN: after you create your own user in Supabase Authentication > Users,
