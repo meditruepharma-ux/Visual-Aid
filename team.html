@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#115e59">
+<title>Team Portal | Meditrue Pharmaceuticals</title>
+<style>
+:root{--green:#115e59;--mint:#e6f6f2;--ink:#142b2a;--muted:#64748b;--line:#dbe5e3;--bg:#f3f7f6;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#0b2928,#115e59);color:white;padding:22px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;color:#b8e4dc}
+header a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:8px 12px}
+main{max-width:1120px;margin:28px auto;padding:0 16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #163c3510;margin-bottom:18px}
+h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted)}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.stat{background:var(--mint);border-radius:13px;padding:16px}.stat strong{font-size:27px;display:block;color:var(--green)}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd5d1;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--green);color:white;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#eaf0ee;color:var(--ink)}button.danger{background:#fff0ee;color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.notice{padding:12px 14px;border-radius:10px;background:#fff7e6;color:#854d0e;margin:12px 0}.error{background:#fff0ee;color:var(--red)}.success{background:#eaf8ef;color:#166534}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow:auto}.pill{display:inline-block;border-radius:99px;background:var(--mint);color:var(--green);padding:3px 9px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:600px){.card{padding:16px}header{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="brand">MEDITRUE <small>PHARMACEUTICALS · TEAM PORTAL</small></div><a href="./index.html">← Product Visual Aids</a></header>
+<main>
+<section id="configWarning" class="notice hidden">The team portal needs its own Supabase project URL and public anon key. Follow <b>TEAM-SETUP.md</b> before inviting representatives. Do not paste a service-role key here.</section>
+<section id="loginPanel" class="card">
+<h1>Welcome to Meditrue</h1><p class="muted">Sign in with your individual team account to record doctor visits and follow-ups.</p>
+<div class="row"><div><label for="email">Work email</label><input id="email" type="email" autocomplete="username" placeholder="you@company.com"></div><div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div></div>
+<div class="actions"><button id="loginBtn">Sign in</button><a class="btn secondary" href="./index.html">Open product presentations</a></div><p id="loginMessage" class="muted" role="status"></p>
+</section>
+<section id="appPanel" class="hidden">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div><h1 id="welcome">Team Dashboard</h1><p id="roleLine" class="muted"></p></div><div class="actions"><span id="rolePill" class="pill"></span><button id="logoutBtn" class="secondary">Sign out</button></div></div></div>
+<div class="grid">
+<div class="stat"><strong id="visitCount">0</strong><span>Visits recorded</span></div>
+<div class="stat"><strong id="followCount">0</strong><span>Upcoming follow-ups</span></div>
+<div class="stat"><strong id="repCount">0</strong><span>Active team members</span></div>
+</div>
+<div class="card"><h2>Log a doctor visit</h2><form id="visitForm">
+<div class="row"><div><label for="doctor">Doctor name *</label><input id="doctor" required maxlength="120" placeholder="Dr. Full Name"></div><div><label for="area">Area / Hospital</label><input id="area" maxlength="160" placeholder="Area or hospital"></div><div><label for="visitDate">Visit date *</label><input id="visitDate" type="date" required></div></div>
+<label>Brands discussed</label><div class="row" id="brandOptions"></div>
+<label for="discussion">Discussion / feedback *</label><textarea id="discussion" required maxlength="3000" placeholder="Record the professional discussion, feedback, objection or agreed follow-up. Avoid patient-identifiable information."></textarea>
+<div class="row"><div><label for="nextDate">Next follow-up</label><input id="nextDate" type="date"></div><div><label for="status">Call outcome</label><select id="status"><option>Detailed</option><option>Doctor Busy</option><option>Sample Given</option><option>Rx Promised</option><option>Prescribing</option><option>Follow-up Required</option></select></div></div>
+<div class="actions"><button type="submit">Save visit</button><button type="reset" class="secondary">Clear form</button></div><p id="saveMessage" role="status"></p>
+</form></div>
+<div class="card"><h2 id="historyTitle">Visit history</h2><div class="row"><div><label for="search">Search records</label><input id="search" placeholder="Doctor, area, brand or note"></div><div id="repFilterWrap" class="hidden"><label for="repFilter">Filter by representative</label><select id="repFilter"><option value="">All representatives</option></select></div></div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Date</th><th>Representative</th><th>Doctor / location</th><th>Brands</th><th>Outcome / discussion</th><th>Follow-up</th></tr></thead><tbody id="visitRows"><tr><td colspan="6">Loading…</td></tr></tbody></table></div></div>
+<div id="adminPanel" class="card hidden"><h2>Team administration</h2><p class="muted">Create or invite MR accounts from your dedicated Supabase project's Authentication → Users page. New accounts receive the MR role by default. Assign territories and deactivate accounts here only after the profile-management workflow is configured.</p><div id="teamRows" class="tablewrap"></div><p class="muted">Never share one login between representatives. Deactivate a departing MR's account promptly.</p></div>
+</section>
+<div id="appMessage" class="notice hidden" role="status"></div>
+</main><footer>Private team activity · Use individual accounts · Do not enter patient-identifiable information</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Configure these with the dedicated Visual Aid Supabase project's Project URL and anon/public key.
+   Never put a service_role key in browser code. */
+const SUPABASE_URL="YOUR_VISUAL_AID_SUPABASE_URL";
+const SUPABASE_ANON_KEY="YOUR_VISUAL_AID_SUPABASE_ANON_KEY";
+const BRANDS=["Suprafol Plus","Novaseed-M","Gynaxis-24","Magnocalm","Optogenix","Argi 8","PCD"];
+let client=null,session=null,profile=null,allVisits=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("en-CA");
+function message(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className=kind?("notice "+kind):"muted";}
+function showConfig(){ $("configWarning").classList.remove("hidden"); $("loginBtn").disabled=true; }
+function init(){
+  $("visitDate").value=today();
+  $("brandOptions").innerHTML=BRANDS.map((b,i)=>'<label style="display:flex;align-items:center;gap:7px;font-weight:600"><input type="checkbox" value="'+esc(b)+'" style="width:auto"> '+esc(b)+'</label>').join("");
+  if(!window.supabase||SUPABASE_URL.startsWith("YOUR_")||SUPABASE_ANON_KEY.startsWith("YOUR_")){showConfig();return;}
+  client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  $("loginBtn").addEventListener("click",login);
+  $("logoutBtn").addEventListener("click",logout);
+  $("visitForm").addEventListener("submit",saveVisit);
+  $("search").addEventListener("input",renderVisits);
+  $("repFilter").addEventListener("change",renderVisits);
+  client.auth.onAuthStateChange((_event,s)=>{session=s; if(s)setTimeout(loadProfile,0);else showLogin();});
+  client.auth.getSession().then(({data,error})=>{if(error)message("loginMessage",error.message,"error");if(data.session){session=data.session;loadProfile();}});
+}
+async function login(){message("loginMessage","Signing in…");const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});message("loginMessage",error?error.message:"Signed in. Loading your workspace…",error?"error":"success");}
+async function logout(){await client.auth.signOut();profile=null;session=null;showLogin();}
+function showLogin(){$("loginPanel").classList.remove("hidden");$("appPanel").classList.add("hidden");}
+async function loadProfile(){
+  if(!session)return;
+  const {data,error}=await client.from("profiles").select("id,full_name,role,territory,active").eq("id",session.user.id).single();
+  if(error||!data||!data.active){message("loginMessage",error?error.message:"Your account is not active. Contact the Meditrue administrator.","error");await client.auth.signOut();return;}
+  profile=data;$("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");
+  $("welcome").textContent="Welcome, "+(profile.full_name||session.user.email);
+  $("roleLine").textContent=(profile.territory?"Territory: "+profile.territory+" · ":"")+"Your visit records are securely linked to your account.";
+  $("rolePill").textContent=profile.role==="admin"?"ADMIN":"MEDICAL REPRESENTATIVE";
+  $("adminPanel").classList.toggle("hidden",profile.role!=="admin");
+  $("repFilterWrap").classList.toggle("hidden",profile.role!=="admin");
+  $("historyTitle").textContent=profile.role==="admin"?"Team visit activity":"My visit history";
+  await loadData();
+}
+async function loadData(){
+  const {data:visits,error}=await client.from("doctor_visits").select("id,mr_id,doctor_name,area,visited_on,brands,discussion,next_follow_up,status,created_at,profiles(full_name,territory)").order("visited_on",{ascending:false}).limit(1000);
+  if(error){message("appMessage","Could not load visits: "+error.message,"error");return;}
+  allVisits=visits||[];
+  const due=allVisits.filter(v=>v.next_follow_up&&v.next_follow_up>=today()).length;
+  $("visitCount").textContent=allVisits.length;$("followCount").textContent=due;
+  const {data:members}=await client.from("profiles").select("id,full_name,role,territory,active").order("full_name");
+  $("repCount").textContent=(members||[]).filter(x=>x.active&&x.role==="mr").length;
+  if(profile.role==="admin"){
+    $("repFilter").innerHTML='<option value="">All representatives</option>'+(members||[]).filter(x=>x.role==="mr").map(m=>'<option value="'+esc(m.id)+'">'+esc(m.full_name||"MR")+'</option>').join("");
+    $("teamRows").innerHTML='<table><thead><tr><th>Name</th><th>Role</th><th>Territory</th><th>Status</th></tr></thead><tbody>'+(members||[]).map(m=>'<tr><td>'+esc(m.full_name)+'</td><td>'+esc(m.role)+'</td><td>'+esc(m.territory||"Not assigned")+'</td><td>'+(m.active?"Active":"Inactive")+'</td></tr>').join("")+'</tbody></table>';
+  }
+  renderVisits();
+}
+function renderVisits(){
+  const q=$("search").value.toLowerCase(),rep=$("repFilter").value;
+  const rows=allVisits.filter(v=>(!rep||v.mr_id===rep)&&[v.doctor_name,v.area,v.discussion,v.status,(v.brands||[]).join(" "),v.profiles?.full_name].join(" ").toLowerCase().includes(q));
+  $("visitRows").innerHTML=rows.length?rows.map(v=>'<tr><td>'+esc(v.visited_on)+'</td><td>'+esc(v.profiles?.full_name||"Team member")+'</td><td><b>'+esc(v.doctor_name)+'</b><br><span class="muted">'+esc(v.area)+'</span></td><td>'+esc((v.brands||[]).join(", "))+'</td><td><span class="pill">'+esc(v.status)+'</span><br>'+esc(v.discussion)+'</td><td>'+esc(v.next_follow_up||"—")+'</td></tr>').join(""):'<tr><td colspan="6">No matching visits.</td></tr>';
+}
+async function saveVisit(e){
+  e.preventDefault();const brands=[...$("brandOptions").querySelectorAll('input:checked')].map(x=>x.value);
+  const payload={mr_id:session.user.id,doctor_name:$("doctor").value.trim(),area:$("area").value.trim(),visited_on:$("visitDate").value,brands,discussion:$("discussion").value.trim(),next_follow_up:$("nextDate").value||null,status:$("status").value};
+  if(!payload.doctor_name||!payload.discussion){message("saveMessage","Doctor name and discussion are required.","error");return;}
+  const {error}=await client.from("doctor_visits").insert(payload);
+  if(error){message("saveMessage","Visit not saved: "+error.message,"error");return;}
+  $("visitForm").reset();$("visitDate").value=today();message("saveMessage","Visit saved to the secure team workspace.","success");await loadData();
+}
+init();
+</script>
+</body></html>
