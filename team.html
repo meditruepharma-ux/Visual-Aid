@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#115e59"><title>Owner Desk | Meditrue Pharmaceuticals</title>
+<style>
+:root{--g:#115e59;--mint:#e6f6f2;--ink:#142b2a;--muted:#64748b;--line:#dbe5e3;--bg:#f3f7f6;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#0b2928,#115e59);color:white;padding:20px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:.08em}.brand small{display:block;font-size:11px;color:#b8e4dc;letter-spacing:.14em}
+header a{color:white;text-decoration:none;border:1px solid #ffffff55;border-radius:9px;padding:8px 12px}
+main{max-width:1120px;margin:26px auto;padding:0 16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px #163c350a}
+h1{font-size:clamp(25px,4vw,34px);margin:0}h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:var(--mint);padding:15px;border-radius:12px}.stat strong{display:block;font-size:27px;color:var(--g)}
+label{display:block;font-weight:700;font-size:13px;margin:10px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd5d1;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:82px;resize:vertical}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--g);color:white;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.btn.secondary{background:#eaf0ee;color:var(--ink)}button.danger{background:#fff0ee;color:var(--red)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.notice{padding:12px 14px;border-radius:10px;background:#fff7e6;color:#854d0e;margin:12px 0}.success{background:#eaf8ef;color:#166534}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.hidden{display:none!important}.tag{display:inline-block;background:var(--mint);color:var(--g);border-radius:20px;padding:3px 8px;font-size:12px;font-weight:700}
+@media(max-width:600px){.card{padding:15px}header{padding:16px}}
+</style></head>
+<body>
+<header><div class="brand">MEDITRUE PHARMACEUTICALS<small>OWNER DESK · VISUAL AID WORKSPACE</small></div><a href="./index.html">← Product library</a></header>
+<main>
+<section class="card"><div class="row" style="align-items:center"><div><h1>Your Doctor Visit Desk</h1><div class="muted">Personal workspace for doctor interactions and follow-ups.</div></div><div><span class="tag">Single-device mode</span></div></div>
+<div class="notice"><b>Data storage:</b> Your records are saved in this browser on this device only. They are not uploaded to GitHub or shared with anyone. Export a backup regularly, especially before clearing browser data or changing devices. Do not enter patient-identifiable or sensitive medical information.</div>
+</section>
+<section class="grid" style="margin-bottom:16px">
+<div class="stat"><strong id="totalVisits">0</strong><span>Total visits recorded</span></div><div class="stat"><strong id="monthVisits">0</strong><span>Visits this month</span></div><div class="stat"><strong id="followups">0</strong><span>Follow-ups due / overdue</span></div>
+</section>
+<section class="card"><h2 id="formTitle">Log a doctor visit</h2>
+<form id="visitForm">
+<input type="hidden" id="editId">
+<div class="row">
+<div><label for="doctor">Doctor name *</label><input id="doctor" maxlength="120" required placeholder="Dr. ..."></div>
+<div><label for="area">Area / clinic</label><input id="area" maxlength="120" placeholder="Wakad, PCMC..."></div>
+<div><label for="date">Visit date *</label><input id="date" type="date" required></div>
+</div>
+<label for="brands">Products discussed</label><input id="brands" placeholder="Suprafol Plus, Novaseed-M...">
+<div class="row"><div><label for="status">Call outcome</label><select id="status"><option>Detailed</option><option>Brief meeting</option><option>Follow-up required</option><option>Order received</option><option>Not available</option></select></div><div><label for="next">Next follow-up date</label><input id="next" type="date"></div></div>
+<label for="notes">Professional discussion notes *</label><textarea id="notes" maxlength="3000" required placeholder="Topics discussed, product interest, agreed next action. Do not include patient details."></textarea>
+<div class="actions"><button type="submit" id="saveBtn">Save visit</button><button type="button" class="secondary hidden" id="cancelEdit">Cancel edit</button></div><p id="formMessage" class="small muted" role="status"></p>
+</form></section>
+<section class="card"><div class="row" style="align-items:center"><h2 style="margin:0">Visit history</h2><div class="actions" style="margin:0"><button class="secondary" id="exportCsv" type="button">Export CSV</button><button class="secondary" id="backup" type="button">Download backup</button><label class="btn secondary" style="margin:0">Restore backup<input id="restore" type="file" accept="application/json" hidden></label></div></div>
+<div class="row" style="margin:12px 0"><input id="search" placeholder="Search doctor, area, product..."><select id="filter"><option value="all">All visits</option><option value="due">Follow-ups due / overdue</option><option value="month">This month</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Doctor / area</th><th>Products</th><th>Outcome / follow-up</th><th>Notes</th><th>Actions</th></tr></thead><tbody id="visitRows"></tbody></table></div><p id="empty" class="muted">No visits saved yet. Add your first doctor visit above.</p>
+</section>
+<section class="card"><h2>Future team expansion</h2><p class="muted">This GitHub-only edition is designed for your own use. When MRs join, we can add individual logins and shared team records using a secure backend. GitHub Pages alone cannot securely authenticate users or synchronize private visit data.</p></section>
+</main>
+<script>
+const KEY="meditrue_owner_visits_v1";const $=id=>document.getElementById(id);let visits=[];
+function load(){try{visits=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(visits))visits=[]}catch(e){visits=[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(visits));render()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function today(){return new Date().toISOString().slice(0,10)}
+function render(){const now=today(),month=now.slice(0,7);$("totalVisits").textContent=visits.length;$("monthVisits").textContent=visits.filter(v=>v.date?.startsWith(month)).length;$("followups").textContent=visits.filter(v=>v.next&&v.next<=now).length;
+const q=$("search").value.trim().toLowerCase(),f=$("filter").value;const rows=visits.filter(v=>{const hay=[v.doctor,v.area,v.brands,v.notes,v.status].join(" ").toLowerCase();return(!q||hay.includes(q))&&(f==="all"||(f==="due"&&v.next&&v.next<=now)||(f==="month"&&v.date?.startsWith(month)))}).sort((a,b)=>b.date.localeCompare(a.date));
+$("visitRows").innerHTML=rows.map(v=>'<tr><td>'+esc(v.date)+'</td><td><b>'+esc(v.doctor)+'</b><br>'+esc(v.area)+'</td><td>'+esc(v.brands||"—")+'</td><td>'+esc(v.status)+'<br><span class="small muted">Follow-up: '+esc(v.next||"—")+'</span></td><td>'+esc(v.notes)+'</td><td><button class="secondary" onclick="editVisit(\''+v.id+'\')">Edit</button> <button class="danger" onclick="deleteVisit(\''+v.id+'\')">Delete</button></td></tr>').join("");
+$("empty").classList.toggle("hidden",rows.length>0)}
+$("visitForm").addEventListener("submit",e=>{e.preventDefault();const id=$("editId").value;const v={id:id||String(Date.now())+"-"+Math.random().toString(36).slice(2,7),doctor:$("doctor").value.trim(),area:$("area").value.trim(),date:$("date").value,brands:$("brands").value.trim(),status:$("status").value,next:$("next").value,notes:$("notes").value.trim()};if(!v.doctor||!v.date||!v.notes)return;const i=visits.findIndex(x=>x.id===id);if(i>=0)visits[i]=v;else visits.push(v);persist();resetForm();$("formMessage").textContent="Visit saved on this device."});
+function editVisit(id){const v=visits.find(x=>x.id===id);if(!v)return;$("editId").value=v.id;$("doctor").value=v.doctor;$("area").value=v.area;$("date").value=v.date;$("brands").value=v.brands;$("status").value=v.status;$("next").value=v.next;$("notes").value=v.notes;$("formTitle").textContent="Edit doctor visit";$("saveBtn").textContent="Update visit";$("cancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function deleteVisit(id){if(!confirm("Delete this visit record from this device?"))return;visits=visits.filter(v=>v.id!==id);persist()}
+function resetForm(){$("visitForm").reset();$("date").value=today();$("editId").value="";$("formTitle").textContent="Log a doctor visit";$("saveBtn").textContent="Save visit";$("cancelEdit").classList.add("hidden")}
+$("cancelEdit").onclick=resetForm;$("search").oninput=render;$("filter").onchange=render;
+function download(name,content,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("backup").onclick=()=>download("meditrue-visit-backup-"+today()+".json",JSON.stringify({format:"meditrue-owner-visits-v1",visits},null,2),"application/json");
+$("restore").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.visits;if(!Array.isArray(incoming)||incoming.some(v=>!v.id||!v.doctor||!v.date||!v.notes))throw Error("Invalid backup format");if(!confirm("Restore backup? Existing records with matching IDs will be replaced; other records will be kept."))return;const map=new Map(visits.map(v=>[v.id,v]));incoming.forEach(v=>map.set(v.id,v));visits=[...map.values()];persist();alert("Backup restored.");}catch(err){alert("Could not restore: "+err.message)}e.target.value=""};
+$("exportCsv").onclick=()=>{const cols=["date","doctor","area","brands","status","next","notes"],quote=x=>'"'+String(x??"").replace(/"/g,'""')+'"';download("meditrue-doctor-visits-"+today()+".csv",[cols.join(","),...visits.map(v=>cols.map(k=>quote(v[k])).join(","))].join("\r\n"),"text/csv;charset=utf-8")};
+load();$("date").value=today();render();
+</script></body></html>
