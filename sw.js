@@ -2,7 +2,8 @@ const CACHE = 'meditrue-va-v7';
 const ASSETS = [
   './',
   './index.html',
-  './calls.html',\n  './team.html',
+  './calls.html',
+  './team.html',
   './manifest.json',
   './Suprafol plus.jpg',
   './r5p-coq10.png.png',
