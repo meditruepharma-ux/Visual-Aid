@@ -1,4 +1,4 @@
-const CACHE = 'meditrue-va-v6';
+const CACHE = 'meditrue-va-v7';
 const ASSETS = [
   './',
   './index.html',
