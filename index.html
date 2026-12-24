@@ -123,7 +123,9 @@ html,body{background:var(--bg);color:var(--t);font-family:Inter,-apple-system,Bl
 .share-top{position:relative;z-index:1;flex:0 0 auto;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;border-radius:11px;padding:12px 16px;font-size:13px;font-weight:800;cursor:pointer}
 .share-top:hover{background:rgba(255,255,255,.22)}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:7px;background:#fff;border:1px solid #dce7e9;border-radius:15px;margin-bottom:14px;box-shadow:0 5px 18px rgba(20,54,64,.045)}
-.tbtn{font-size:14px;padding:13px 12px;border-radius:10px;color:#526873;transition:all .18s ease}
+.tbtn{font-size:14px;padding:13px 12px;border-radius:10px;color:#526873;transition:all .18s ease;display:flex;align-items:center;justify-content:center;gap:9px}
+.tab-no{font-size:10px;font-weight:900;letter-spacing:.08em;color:#0d827a;background:#e5f4f1;border-radius:6px;padding:4px 6px}
+.tbtn.on .tab-no{background:rgba(255,255,255,.16);color:#b7eee4}
 .tbtn:hover{background:#eff7f6;color:#075e59}
 .tbtn.on{background:#075e59;color:#fff;box-shadow:0 4px 10px rgba(7,94,89,.16)}
 .pnl{min-width:0}
@@ -199,13 +201,13 @@ td{padding:15px 12px;border-bottom:1px solid #e8eff0}
         <button class="share-top" onclick="sWA()">Share with Doctor <span aria-hidden="true">↗</span></button>
       </section>
       <nav class="tabs">
-        <button class="tbtn on" id="b-edge" onclick="go('edge')">Clinical Edge</button>
-        <button class="tbtn" id="b-comp" onclick="go('comp')">Composition</button>
-        <button class="tbtn" id="b-cmp" onclick="go('cmp')">Active vs Routine</button>
-        <button class="tbtn" id="b-product" onclick="go('product')">Product View</button>
+        <button class="tbtn on" id="b-comp" onclick="go('comp')"><span class="tab-no">01</span> Composition</button>
+        <button class="tbtn" id="b-edge" onclick="go('edge')"><span class="tab-no">02</span> Clinical Edge</button>
+        <button class="tbtn" id="b-cmp" onclick="go('cmp')"><span class="tab-no">03</span> Scientific Insights</button>
+        <button class="tbtn" id="b-product" onclick="go('product')"><span class="tab-no">04</span> Product View</button>
       </nav>
-      <section id="p-edge" class="pnl on"><div class="card"><div class="ct" id="eT"></div><div id="eDgm"></div><div id="eP"></div><div class="dose" id="eD"></div></div></section>
-      <section id="p-comp" class="pnl"><div class="card"><div class="ct"><span>Composition</span><span id="cU" style="font-size:13px;color:var(--m)"></span></div><table><thead><tr><th>Active Ingredient</th><th style="text-align:right">Strength</th></tr></thead><tbody id="cB"></tbody></table></div></section>
+      <section id="p-edge" class="pnl"><div class="card"><div class="ct" id="eT"></div><div id="eDgm"></div><div id="eP"></div><div class="dose" id="eD"></div></div></section>
+      <section id="p-comp" class="pnl on"><div class="card"><div class="ct"><span>Composition</span><span id="cU" style="font-size:13px;color:var(--m)"></span></div><table><thead><tr><th>Active Ingredient</th><th style="text-align:right">Strength</th></tr></thead><tbody id="cB"></tbody></table></div></section>
       <section id="p-cmp" class="pnl"><div class="card"><div class="ct" id="mT"></div><div class="cmp"><div class="c1"><h4 id="mH1"></h4><ul id="mL1"></ul></div><div class="c2"><h4 id="mH2"></h4><ul id="mL2"></ul></div></div></div></section>
       <section id="p-product" class="pnl"><div class="product-stage">
         <div class="product-stage-head"><div><div class="product-kicker">MEDITRUE PHARMACEUTICALS</div><h2 id="productTitle">Product View</h2><p>Product pack • Doctor presentation view</p></div><button class="product-expand" onclick="openProductView()">⛶ Expand</button></div>
@@ -316,7 +318,7 @@ opt:{n:"Optogenix",f:"200 GM JAR • NO ADDED SUGAR • RICH CHOCOLATE FLAVOUR",
 function aF(d){sc=d===0?1:Math.min(1.8,Math.max(0.7,+(sc+d).toFixed(2)));document.documentElement.style.setProperty("--sc",sc)}
 function tFS(){fsOn=!fsOn;document.body.classList.toggle("fs-mode",fsOn);$("fsBtn").textContent=fsOn?"✕ Exit Full Screen":"⛶ Full Screen";$("fsBtn").classList.toggle("on",fsOn);window.scrollTo({top:0,behavior:"smooth"})}
 function oZ(s){$("zI").src=s;$("zM").classList.add("on")}
-function setB(k){document.body.classList.toggle("mag-mode",k==="mag");cur=k;const d=DB[k];$("b-cmp").textContent=k==="arg"?"Science & Research":"Active vs Routine";document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));$("br-"+k).classList.add("on");$("hF").textContent=d.f;$("hN").textContent=d.n;$("hS").textContent=d.s;$("brandCategory").textContent=d.f;$("brandTitle").textContent=d.n;$("brandSubtitle").textContent=d.s;$("productTitle").textContent=d.n+" — Product View";if(d.i){$("hI").src=encodeURI(d.i);$("hI").style.display="block";$("packPlaceholder").style.display="none";$("productImage").src=encodeURI(d.i);$("productImage").style.display="block";$("productEmpty").style.display="none"}else{$("hI").style.display="none";$("packPlaceholder").style.display="flex";$("productImage").style.display="none";$("productEmpty").style.display="block"}$("hT").innerHTML=d.t.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");$("eT").textContent=d.eT;$("eDgm").innerHTML=d.dgm?SVG[d.dgm]:"";if(k==="arg"){$("eP").innerHTML=`<div class="arg-lead" style="padding:0;overflow:hidden;border:1px solid #cce8e4;border-left:0;background:linear-gradient(135deg,#f0fdfa,#fff 55%,#ecfeff);border-radius:16px">
+function setB(k){document.body.classList.toggle("mag-mode",k==="mag");cur=k;const d=DB[k];$("b-cmp").innerHTML=`<span class="tab-no">03</span> Scientific Insights`;document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));$("br-"+k).classList.add("on");$("hF").textContent=d.f;$("hN").textContent=d.n;$("hS").textContent=d.s;$("brandCategory").textContent=d.f;$("brandTitle").textContent=d.n;$("brandSubtitle").textContent=d.s;$("productTitle").textContent=d.n+" — Product View";if(d.i){$("hI").src=encodeURI(d.i);$("hI").style.display="block";$("packPlaceholder").style.display="none";$("productImage").src=encodeURI(d.i);$("productImage").style.display="block";$("productEmpty").style.display="none"}else{$("hI").style.display="none";$("packPlaceholder").style.display="flex";$("productImage").style.display="none";$("productEmpty").style.display="block"}$("hT").innerHTML=d.t.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");$("eT").textContent=d.eT;$("eDgm").innerHTML=d.dgm?SVG[d.dgm]:"";if(k==="arg"){$("eP").innerHTML=`<div class="arg-lead" style="padding:0;overflow:hidden;border:1px solid #cce8e4;border-left:0;background:linear-gradient(135deg,#f0fdfa,#fff 55%,#ecfeff);border-radius:16px">
 <div style="margin:14px 14px 4px;padding:16px 18px;text-align:center;border:1px solid #d8b76a;border-radius:13px;background:linear-gradient(110deg,#fffaf0,#fff 52%,#f8f3e7);box-shadow:0 5px 18px rgba(148,112,43,.08)">
 <div style="font-size:12px;letter-spacing:2px;font-weight:900;color:#9b7025">1998 NOBEL PRIZE</div>
 <div style="font-size:18px;font-weight:900;color:#17365d;margin-top:3px">Physiology or Medicine</div>
@@ -347,7 +349,7 @@ function go(k){document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove(
 function goB2(k){document.querySelectorAll(".b2btn").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".b2panel").forEach(p=>p.classList.remove("on"));$("b2-"+k).classList.add("on");$("b2p-"+k).classList.add("on")}
 async function sWA(){const d=DB[cur],txt=`*${d.n}* (${d.f})\n_Meditrue Pharmaceuticals_\n\n*Composition (${d.u}):*\n${d.c.map(r=>`• ${r[0]}: ${r[1]}`).join("\n")}\n\n*Clinical Edge:* ${d.p[0][1]}\n*${d.d}*`;if(navigator.share&&d.i){try{const r=await fetch(encodeURI(d.i)),b=await r.blob(),f=new File([b],d.i,{type:b.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:d.n,text:txt,files:[f]});return}}catch(e){}}window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").then(()=>{$("offBadge").style.display="inline-block"}).catch(()=>{})}
-setB("sup");
+setB("sup");go("comp");
 </script>
 </body>
 </html>
