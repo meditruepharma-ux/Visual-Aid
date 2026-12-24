@@ -95,6 +95,70 @@ body.product-mode #productOverlay{display:flex}
 #productOverlay img{max-width:96vw;max-height:88vh;object-fit:contain;background:#fff;border-radius:14px;padding:12px}
 #productOverlay button{position:absolute;top:16px;right:16px;background:#fff;color:#0f172a;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}
 @media(max-width:640px){.tabs{grid-template-columns:1fr 1fr}.product-stage{min-height:60vh}.product-art img{height:52vh}}
+
+/* Premium doctor-facing visual aid refresh */
+:root{--bg:#eef3f5;--c:#ffffff;--t:#142b35;--m:#526873;--p:#0d827a;--pd:#075e59;--pl:#eaf7f5}
+html,body{background:var(--bg);color:var(--t);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1600px;margin:0 auto;padding:18px clamp(12px,2vw,28px) 28px;zoom:var(--sc)}
+.topbar{display:flex;align-items:center;gap:14px 22px;padding:14px 18px;background:#fff;border:1px solid #dce7e9;border-radius:18px;box-shadow:0 8px 26px rgba(20,54,64,.06);margin-bottom:18px}
+.co{font-size:14px;letter-spacing:.035em;color:#0c4e4a;gap:10px}
+.tag{background:#e8f6f3;border:1px solid #c8e8e2;color:#08756d;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px}
+.ctrl{margin-left:6px;gap:7px}
+.fs,.zb{min-height:36px;border-radius:9px;padding:8px 12px;font-size:12px}
+.zb{background:#f7fafb;border-color:#dce6e8;color:#29434d}
+.fs{background:#123b45}
+.bbar{margin-left:auto;display:flex;flex-wrap:wrap;gap:5px;background:#f3f7f8;padding:5px;border:1px solid #e4ecee;border-radius:12px}
+.bbtn{font-size:13px;padding:10px 14px;border-radius:9px;color:#526873;transition:background .18s ease,color .18s ease}
+.bbtn:hover{background:#e4f2f0;color:#075e59}
+.bbtn.on{background:#075e59;color:#fff;box-shadow:0 3px 8px rgba(7,94,89,.18)}
+.grid{display:block!important;width:100%;min-width:0}
+.hero{display:none!important}
+.brand-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,3vw,34px) clamp(20px,3vw,38px);margin-bottom:14px;border-radius:20px;background:linear-gradient(112deg,#0c303b 0%,#075e59 62%,#0b8178 100%);color:#fff;box-shadow:0 12px 30px rgba(9,66,69,.16);position:relative;overflow:hidden}
+.brand-heading:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.10);border-radius:50%;right:9%;top:-210px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);pointer-events:none}
+.brand-heading-copy{position:relative;z-index:1;min-width:0}
+.brand-eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:850;letter-spacing:.16em;color:#a9e6dc;margin-bottom:8px}
+.brand-dot{width:7px;height:7px;border-radius:50%;background:#6ee7c5;box-shadow:0 0 0 4px rgba(110,231,197,.13)}
+.brand-heading h1{font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.035em;font-weight:850;color:#fff;margin:0}
+.brand-heading p{font-size:clamp(15px,1.45vw,18px);line-height:1.45;color:#d6eeeb;margin-top:9px;max-width:900px}
+.share-top{position:relative;z-index:1;flex:0 0 auto;border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;border-radius:11px;padding:12px 16px;font-size:13px;font-weight:800;cursor:pointer}
+.share-top:hover{background:rgba(255,255,255,.22)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:7px;background:#fff;border:1px solid #dce7e9;border-radius:15px;margin-bottom:14px;box-shadow:0 5px 18px rgba(20,54,64,.045)}
+.tbtn{font-size:14px;padding:13px 12px;border-radius:10px;color:#526873;transition:all .18s ease}
+.tbtn:hover{background:#eff7f6;color:#075e59}
+.tbtn.on{background:#075e59;color:#fff;box-shadow:0 4px 10px rgba(7,94,89,.16)}
+.pnl{min-width:0}
+.card{background:#fff;border:1px solid #dce7e9;border-radius:19px;padding:clamp(22px,3vw,38px);box-shadow:0 8px 28px rgba(20,54,64,.055)}
+.ct{font-size:clamp(22px,2vw,28px);font-weight:850;letter-spacing:-.02em;color:#123f48;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid #e5edef}
+.pt{padding:20px 22px;border:1px solid #dcece9;border-left:4px solid #16877e;border-radius:14px;background:linear-gradient(110deg,#f4fbfa 0%,#fff 78%);font-size:clamp(16px,1.25vw,19px);line-height:1.65;color:#304851;margin-bottom:15px}
+.pt strong{font-size:clamp(18px,1.45vw,22px);line-height:1.35;color:#075e59;font-weight:850;margin-bottom:8px}
+.dose{margin-top:18px;padding:17px 20px;border-radius:13px;background:#eef5fb;border:1px solid #d5e5f2;color:#294d67;font-size:16px;line-height:1.6}
+.b2tabs{gap:9px;margin-bottom:18px}
+.b2btn{padding:12px 17px;border-radius:10px;font-size:13px;border-color:#d2e8e4;background:#f5faf9}
+.b2btn.on{background:#075e59;border-color:#075e59}
+.b2evidence-grid{gap:18px}
+.b2evidence{padding:24px;border-radius:17px;border-color:#d5e9e5;box-shadow:0 8px 22px rgba(20,80,75,.06)}
+.b2evidence .b2study{font-size:11px;letter-spacing:.1em}
+.b2evidence .b2stat{font-size:clamp(42px,5vw,60px);margin:8px 0 12px}
+.b2evidence .b2meaning{font-size:17px;line-height:1.55}
+.b2evidence .b2detail{font-size:15px;line-height:1.6}
+.b2evidence .b2ref{font-size:13px}
+.b2point{padding:20px 22px;border-radius:14px}
+.b2point strong{font-size:19px}
+.b2point p{font-size:17px;line-height:1.6}
+table{font-size:18px}
+th{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#617781;padding:13px 12px}
+td{padding:15px 12px;border-bottom:1px solid #e8eff0}
+.qty{color:#075e59;font-size:18px}
+.cmp{gap:18px;font-size:17px;line-height:1.65}
+.c1,.c2{padding:22px;border-radius:15px}
+.c1 h4,.c2 h4{font-size:18px;margin-bottom:12px}
+.c1 li,.c2 li{margin-bottom:10px}
+.product-stage{min-height:72vh;border-radius:20px;box-shadow:0 12px 30px rgba(9,66,69,.14)}
+.product-art{border-radius:16px}
+.ftr{padding:18px 0 4px;color:#71838b;font-size:12px}
+@media(max-width:900px){.topbar{align-items:flex-start}.bbar{width:100%;margin-left:0}.bbtn{flex:1 1 auto}.ctrl{margin-left:auto}}
+@media(max-width:640px){.wrap{padding:9px 9px 18px}.topbar{padding:12px;border-radius:14px}.co{width:100%;font-size:12px}.ctrl{width:100%;margin:5px 0 0}.ctrl .zb,.ctrl .fs{flex:1;justify-content:center}.bbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.bbtn{padding:10px 5px;font-size:12px}.brand-heading{align-items:flex-start;flex-direction:column;padding:22px 20px;border-radius:16px}.share-top{align-self:flex-start}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tbtn{font-size:12px;padding:12px 6px}.card{padding:18px 14px}.pt{padding:16px;font-size:16px}.pt strong{font-size:18px}.b2evidence-grid,.cmp{grid-template-columns:1fr}.product-stage{min-height:60vh}}
+
 </style>
 </head>
 <body>
@@ -126,6 +190,14 @@ body.product-mode #productOverlay{display:flex}
       <button class="wa" id="waB" onclick="sWA()"></button>
     </header>
     <div>
+      <section class="brand-heading">
+        <div class="brand-heading-copy">
+          <div class="brand-eyebrow"><span class="brand-dot"></span><span id="brandCategory">CLINICAL DETAILING</span></div>
+          <h1 id="brandTitle">Suprafol Plus</h1>
+          <p id="brandSubtitle">Bioactive Neuro-Developmental &amp; One-Carbon Methylation Support</p>
+        </div>
+        <button class="share-top" onclick="sWA()">Share with Doctor <span aria-hidden="true">↗</span></button>
+      </section>
       <nav class="tabs">
         <button class="tbtn on" id="b-edge" onclick="go('edge')">Clinical Edge</button>
         <button class="tbtn" id="b-comp" onclick="go('comp')">Composition</button>
@@ -244,7 +316,7 @@ opt:{n:"Optogenix",f:"200 GM JAR • NO ADDED SUGAR • RICH CHOCOLATE FLAVOUR",
 function aF(d){sc=d===0?1:Math.min(1.8,Math.max(0.7,+(sc+d).toFixed(2)));document.documentElement.style.setProperty("--sc",sc)}
 function tFS(){fsOn=!fsOn;document.body.classList.toggle("fs-mode",fsOn);$("fsBtn").textContent=fsOn?"✕ Exit Full Screen":"⛶ Full Screen";$("fsBtn").classList.toggle("on",fsOn);window.scrollTo({top:0,behavior:"smooth"})}
 function oZ(s){$("zI").src=s;$("zM").classList.add("on")}
-function setB(k){document.body.classList.toggle("mag-mode",k==="mag");cur=k;const d=DB[k];$("b-cmp").textContent=k==="arg"?"Science & Research":"Active vs Routine";document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));$("br-"+k).classList.add("on");$("hF").textContent=d.f;$("hN").textContent=d.n;$("hS").textContent=d.s;$("productTitle").textContent=d.n+" — Product View";if(d.i){$("hI").src=encodeURI(d.i);$("hI").style.display="block";$("packPlaceholder").style.display="none";$("productImage").src=encodeURI(d.i);$("productImage").style.display="block";$("productEmpty").style.display="none"}else{$("hI").style.display="none";$("packPlaceholder").style.display="flex";$("productImage").style.display="none";$("productEmpty").style.display="block"}$("hT").innerHTML=d.t.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");$("eT").textContent=d.eT;$("eDgm").innerHTML=d.dgm?SVG[d.dgm]:"";if(k==="arg"){$("eP").innerHTML=`<div class="arg-lead" style="padding:0;overflow:hidden;border:1px solid #cce8e4;border-left:0;background:linear-gradient(135deg,#f0fdfa,#fff 55%,#ecfeff);border-radius:16px">
+function setB(k){document.body.classList.toggle("mag-mode",k==="mag");cur=k;const d=DB[k];$("b-cmp").textContent=k==="arg"?"Science & Research":"Active vs Routine";document.querySelectorAll(".bbtn").forEach(b=>b.classList.remove("on"));$("br-"+k).classList.add("on");$("hF").textContent=d.f;$("hN").textContent=d.n;$("hS").textContent=d.s;$("brandCategory").textContent=d.f;$("brandTitle").textContent=d.n;$("brandSubtitle").textContent=d.s;$("productTitle").textContent=d.n+" — Product View";if(d.i){$("hI").src=encodeURI(d.i);$("hI").style.display="block";$("packPlaceholder").style.display="none";$("productImage").src=encodeURI(d.i);$("productImage").style.display="block";$("productEmpty").style.display="none"}else{$("hI").style.display="none";$("packPlaceholder").style.display="flex";$("productImage").style.display="none";$("productEmpty").style.display="block"}$("hT").innerHTML=d.t.map(x=>`<div class="tbox"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");$("eT").textContent=d.eT;$("eDgm").innerHTML=d.dgm?SVG[d.dgm]:"";if(k==="arg"){$("eP").innerHTML=`<div class="arg-lead" style="padding:0;overflow:hidden;border:1px solid #cce8e4;border-left:0;background:linear-gradient(135deg,#f0fdfa,#fff 55%,#ecfeff);border-radius:16px">
 <div style="margin:14px 14px 4px;padding:16px 18px;text-align:center;border:1px solid #d8b76a;border-radius:13px;background:linear-gradient(110deg,#fffaf0,#fff 52%,#f8f3e7);box-shadow:0 5px 18px rgba(148,112,43,.08)">
 <div style="font-size:12px;letter-spacing:2px;font-weight:900;color:#9b7025">1998 NOBEL PRIZE</div>
 <div style="font-size:18px;font-weight:900;color:#17365d;margin-top:3px">Physiology or Medicine</div>
