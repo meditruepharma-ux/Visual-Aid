@@ -161,6 +161,21 @@ td{padding:15px 12px;border-bottom:1px solid #e8eff0}
 @media(max-width:900px){.topbar{align-items:flex-start}.bbar{width:100%;margin-left:0}.bbtn{flex:1 1 auto}.ctrl{margin-left:auto}}
 @media(max-width:640px){.wrap{padding:9px 9px 18px}.topbar{padding:12px;border-radius:14px}.co{width:100%;font-size:12px}.ctrl{width:100%;margin:5px 0 0}.ctrl .zb,.ctrl .fs{flex:1;justify-content:center}.bbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.bbtn{padding:10px 5px;font-size:12px}.brand-heading{align-items:flex-start;flex-direction:column;padding:22px 20px;border-radius:16px}.share-top{align-self:flex-start}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.tbtn{font-size:12px;padding:12px 6px}.card{padding:18px 14px}.pt{padding:16px;font-size:16px}.pt strong{font-size:18px}.b2evidence-grid,.cmp{grid-template-columns:1fr}.product-stage{min-height:60vh}}
 
+
+/* Left-side section navigation: spacious desktop content, compact mobile tabs */
+.detail-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.side-tabs{display:flex;flex-direction:column;gap:8px;align-self:start;position:sticky;top:14px;padding:10px;margin:0;border:1px solid #dce7e9;border-radius:16px;background:#fff;box-shadow:0 6px 20px rgba(20,54,64,.05)}
+.side-tabs .tbtn{width:100%;min-height:58px;justify-content:flex-start;text-align:left;padding:12px 13px;font-size:14px;line-height:1.25;gap:10px}
+.side-tabs .tab-no{flex:0 0 auto}
+.detail-layout>.pnl{grid-column:2;min-width:0}
+.detail-layout>.pnl:not(.on){display:none}
+.detail-layout>.pnl.on{display:block}
+@media(max-width:760px){
+ .detail-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .side-tabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:7px}
+ .side-tabs .tbtn{min-height:46px;padding:9px 8px;font-size:12px;justify-content:center;text-align:center;gap:6px}
+ .detail-layout>.pnl{grid-column:1}
+}
 </style>
 </head>
 <body>
@@ -200,7 +215,8 @@ td{padding:15px 12px;border-bottom:1px solid #e8eff0}
         </div>
         <button class="share-top" onclick="sWA()">Share with Doctor <span aria-hidden="true">↗</span></button>
       </section>
-      <nav class="tabs">
+      <div class="detail-layout">
+      <nav class="tabs side-tabs">
         <button class="tbtn on" id="b-comp" onclick="go('comp')"><span class="tab-no">01</span> Composition</button>
         <button class="tbtn" id="b-edge" onclick="go('edge')"><span class="tab-no">02</span> Clinical Edge</button>
         <button class="tbtn" id="b-cmp" onclick="go('cmp')"><span class="tab-no">03</span> Scientific Insights</button>
@@ -214,6 +230,7 @@ td{padding:15px 12px;border-bottom:1px solid #e8eff0}
         <div class="product-art"><img id="productImage" src="" alt="Product pack artwork" onclick="oZ(this.src)"><div id="productEmpty" class="product-empty" style="display:none">Product pack artwork not available</div></div>
       </div></section>
     </div>
+      </div>
   </div>
   <footer class="ftr">For Registered Medical Practitioners only • <strong>Meditrue Pharmaceuticals</strong></footer>
 </div>
