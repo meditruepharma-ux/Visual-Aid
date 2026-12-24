@@ -1,4 +1,4 @@
-const CACHE = 'meditrue-va-v8';
+const CACHE = 'meditrue-va-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './novaseed-cascade.png',
   './Gynaxis-24.jpg',
   './Magnocalm.png',
+  './assets/absoron-pack-v2.webp',
   './optogenix.jpg'
 ];
 
