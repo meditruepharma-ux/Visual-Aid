@@ -197,6 +197,50 @@ td{padding:15px 12px;border-bottom:1px solid #e8eff0}
  .side-tabs .tbtn{min-height:44px;padding:9px 7px;font-size:12px;gap:6px}
 }
 
+
+/* Meditrue signature spectrum — restrained, premium rainbow accents */
+:root{
+  --spectrum:linear-gradient(90deg,#e65b62 0%,#ed9850 16%,#e7c34d 32%,#55a879 49%,#399eae 66%,#5279c9 82%,#9568b5 100%);
+}
+body:before{content:"";position:fixed;z-index:1500;top:0;left:0;right:0;height:4px;background:var(--spectrum);pointer-events:none}
+.topbar{border-top:0;position:relative}
+.topbar:before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:var(--spectrum);border-radius:0 0 3px 3px;opacity:.9}
+.brand-heading{background:linear-gradient(112deg,#102f3b 0%,#075e59 58%,#126d78 100%);border:1px solid rgba(255,255,255,.13)}
+.brand-heading:before{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--spectrum);opacity:.95}
+.brand-dot{background:#8de0cb;box-shadow:0 0 0 4px rgba(141,224,203,.15)}
+.side-tabs{border-color:#d9e5e9}
+.side-tabs .tbtn{border:1px solid transparent;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.side-tabs .tbtn:hover{border-color:#d8e9e7;transform:translateY(-1px)}
+.side-tabs .tbtn.on{border-color:#075e59}
+.side-tabs .tbtn .tab-no{background:#edf3f5;color:#526873}
+.side-tabs .tbtn.on .tab-no{background:rgba(255,255,255,.16);color:#c9f4e9}
+.bbar .bbtn{border:1px solid transparent;position:relative;overflow:hidden}
+.bbar .bbtn:after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;border-radius:3px;background:var(--tab-accent,#80b7b0);opacity:0;transition:opacity .18s ease}
+.bbar .bbtn:hover:after,.bbar .bbtn.on:after{opacity:1}
+.bbar .bbtn:nth-child(1){--tab-accent:#df777d}
+.bbar .bbtn:nth-child(2){--tab-accent:#e7a15e}
+.bbar .bbtn:nth-child(3){--tab-accent:#d7b84e}
+.bbar .bbtn:nth-child(4){--tab-accent:#65a987}
+.bbar .bbtn:nth-child(5){--tab-accent:#4e9eae}
+.bbar .bbtn:nth-child(6){--tab-accent:#6686c8}
+.bbar .bbtn:nth-child(7){--tab-accent:#9875b7}
+.bbar .bbtn.on{background:#eaf4f3;color:#075e59;box-shadow:inset 0 0 0 1px #d3e8e4}
+.ct{border-image:var(--spectrum) 1;border-bottom-width:2px}
+.pt{border-left-color:#16877e}
+.pt:nth-of-type(4n+1){border-left-color:#d9787e}
+.pt:nth-of-type(4n+2){border-left-color:#d8a253}
+.pt:nth-of-type(4n+3){border-left-color:#5b9d9a}
+.pt:nth-of-type(4n){border-left-color:#7d78b5}
+.share-top{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.48)}
+.share-top:hover{background:rgba(255,255,255,.23)}
+@media(max-width:640px){
+  body:before{height:3px}
+  .topbar:before{left:12px;right:12px}
+  .bbar .bbtn{min-width:0;white-space:normal;line-height:1.25}
+  .side-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .side-tabs .tbtn{min-height:48px}
+}
+
 </style>
 </head>
 <body>
